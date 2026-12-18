@@ -1,13 +1,13 @@
 {
-  "updated": "17 Dec 2026",
+  "updated": "18 Dec 2026",
   "batches": [
-    { "name": "BPharma 2", "pts": 50 },
-    { "name": "PhD", "pts": 45 },
-    { "name": "MPharma 1", "pts": 35 },
-    { "name": "BPharma 1", "pts": 30 },
-    { "name": "BPharma 3", "pts": 26 },
-    { "name": "BPharma 4", "pts": 25 },
-    { "name": "MPharma 2", "pts": 20 }
+    {"name":"BPharma 2","pts":31},
+    {"name":"PhD","pts":14},
+    {"name":"MPharma 1","pts":16},
+    {"name":"BPharma 1","pts":50},
+    {"name":"BPharma 3","pts":12},
+    {"name":"BPharma 4","pts":0},
+    {"name":"MPharma 2","pts":9}
   ],
   "log": []
 }
