@@ -71,7 +71,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justif
 footer p{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live i{width:10px;height:10px;border-radius:50%;background:var(--mari);border:2px solid var(--paper);display:inline-block}
-footer a{color:var(--paper);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.s{background:#fff;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);font-size:13px}
 .btn[disabled]{opacity:.55;cursor:wait}
@@ -146,7 +145,7 @@ const norm = j => ({
 });
 const isAdmin = () => location.hash === '#admin';
 
-let D = norm({}), W = null, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
+let D = norm({}), W = null, authed = false, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
 
 function ranked(list) {
   const s = list.map((b, i) => ({...b, i})).sort((a, b) => b.pts - a.pts || a.i - b.i);
@@ -157,7 +156,7 @@ function ranked(list) {
 }
 
 function render() {
-  const adm = isAdmin();
+  const adm = isAdmin() && authed;
   const data = adm && W ? W : D;
   document.body.classList.toggle('isadm', adm);
   const s = ranked(data.batches);
@@ -221,7 +220,6 @@ function render() {
   </div></section>
   <footer><div class="wrap">
     <p class="live"><i></i>PANACEA 2027 · Live scores · updated ${esc(data.updated)}</p>
-    ${adm ? '' : '<a href="#admin" id="adminlink">Admin</a>'}
   </div></footer>${pub}`;
 }
 
@@ -251,28 +249,33 @@ async function loadPublic() {
   }
 }
 async function loadAdmin() {
-  loadErr = '';
-  const {token} = cfg();
-  if (token) {
-    try {
-      const r = await api('GET', null, '?ref=' + BRANCH);
-      if (r.status === 401) loadErr = 'GitHub rejected the token. Open Settings and paste a new one.';
-      else if (r.status === 404) loadErr = 'Cannot find ' + FILE + ' in ' + cfg().repo + '. Check Settings.';
-      else if (!r.ok) loadErr = 'GitHub answered with error ' + r.status + '.';
-      else {
-        const j = await r.json();
-        W = norm(JSON.parse(b64d(j.content)));
-        sha = j.sha; D = norm(W); dirty = false; undo = [];
-        render();
-        return;
-      }
-    } catch (e) { loadErr = 'Could not reach GitHub. Check your internet connection.'; }
-  }
+  loadErr = ''; authed = false; W = null;
+  const {token, repo} = cfg();
+  if (!token) { await loadPublic(); signinDlg(''); return; }
+  const H = {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token};
   try {
-    const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
-    W = norm(await r.json()); D = norm(W); sha = null;
-  } catch (e) { W = norm({}); }
-  render();
+    const rr = await fetch('https://api.github.com/repos/' + repo, {headers: H, cache: 'no-store'});
+    if (rr.status === 401) loadErr = 'GitHub rejected this token.';
+    else if (rr.status === 404) loadErr = 'Repository not found. Check the name and the token access.';
+    else if (!rr.ok) loadErr = 'GitHub answered with error ' + rr.status + '.';
+    else {
+      const info = await rr.json();
+      if (!info.permissions || !info.permissions.push) loadErr = 'This token cannot save to the repository. Give it Contents: Read and write.';
+      else {
+        const r = await api('GET', null, '?ref=' + BRANCH);
+        if (!r.ok) loadErr = 'Cannot read ' + FILE + ' (error ' + r.status + ').';
+        else {
+          const j = await r.json();
+          W = norm(JSON.parse(b64d(j.content)));
+          sha = j.sha; D = norm(W); dirty = false; undo = []; authed = true;
+          render();
+          return;
+        }
+      }
+    }
+  } catch (e) { loadErr = 'Could not reach GitHub. Check your internet connection.'; }
+  await loadPublic();
+  signinDlg(loadErr);
 }
 
 /* ---------- editing ---------- */
@@ -410,8 +413,17 @@ function settingsDlg() {
           dstat(r.ok ? 'Connected. The token works.' : r.status === 401 ? 'GitHub rejected this token.' : r.status === 404 ? 'Repository or scores.json not found. Check the name and the token access.' : 'GitHub answered with error ' + r.status + '.', !r.ok);
         } catch (e) { dstat('Could not reach GitHub.', true); }
       },
-      rm: () => { LS.del('pn_token'); dstat('Token removed from this browser.'); }
+      rm: () => { LS.del('pn_token'); dirty = false; location.hash = ''; location.reload(); }
     });
+}
+function signinDlg(msg) {
+  const c = cfg();
+  openDlg('Owner sign-in', `
+    <p class="hint">Only the organiser can edit scores. Paste your GitHub token to continue.</p>
+    <p class="lbl"><label for="s-r">Repository (owner/name)</label></p><input id="s-r" value="${esc(c.repo)}" autocapitalize="off" autocomplete="off">
+    <p class="lbl"><label for="s-t">GitHub token</label></p><input id="s-t" type="password" autocomplete="off" placeholder="github_pat_…">`,
+    'Sign in', () => { saveSet(); if (!cfg().token) return dstat('Paste your token first.', true); dlg.close(); loadAdmin(); });
+  if (msg) dstat(msg, true);
 }
 function saveSet() {
   const r = $('#s-r').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), t = $('#s-t').value.trim();
@@ -426,7 +438,7 @@ function reloadAdmin() {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]');
-  if (!t || !isAdmin() || !W) return;
+  if (!t || !isAdmin() || !authed || !W) return;
   const a = t.dataset.a, i = +t.dataset.i;
   if (a === 'pts') { const b = W.batches[i], v = +t.dataset.v; if (v < 0 && b.pts === 0) return; mutate(w => { w.batches[i].pts = Math.max(0, w.batches[i].pts + v); }, (v > 0 ? '+' : '−') + Math.abs(v) + ' ' + b.name); }
   else if (a === 'edit') editDlg(i);
@@ -444,8 +456,8 @@ addEventListener('hashchange', () => location.reload());
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 if (isAdmin()) loadAdmin(); else loadPublic();
-setInterval(() => { if (!isAdmin() && !document.hidden) loadPublic(); }, 60000);
-document.addEventListener('visibilitychange', () => { if (!isAdmin() && !document.hidden) loadPublic(); });
+setInterval(() => { if (!authed && !dlg.open && !document.hidden) loadPublic(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!authed && !dlg.open && !document.hidden) loadPublic(); });
 }
 </script>
 </body>
