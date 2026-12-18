@@ -118,6 +118,19 @@ summary{font-weight:800;cursor:pointer;min-height:32px}
 details ol{margin:6px 0 0;padding-left:20px;display:block;list-style:decimal}
 details li{margin:4px 0}
 .danger{background:#fff;color:var(--verm);border-color:var(--verm);box-shadow:3px 3px 0 var(--verm)}
+.stamp{opacity:0}
+.stamp.in{opacity:1;animation:stampIn .6s cubic-bezier(.2,1.35,.4,1) var(--d,0s) backwards}
+.stamp.again{animation:none}
+@keyframes stampIn{0%{opacity:0;transform:translateY(26px) scale(.96) rotate(-1deg);box-shadow:0 0 0 var(--ink)}55%{opacity:1;transform:translateY(-5px) scale(1.012) rotate(.2deg);box-shadow:9px 9px 0 var(--ink)}100%{opacity:1;transform:none;box-shadow:7px 7px 0 var(--ink)}}
+.pts em{font-style:normal;font-variant-numeric:tabular-nums}
+.row,.card{transition:transform .18s ease,box-shadow .18s ease}
+body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+@media(hover:hover){body:not(.isadm) .row:hover,body:not(.isadm) .card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}}
+.btn,.chip{transition:transform .1s ease,box-shadow .1s ease}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn.s:hover{box-shadow:5px 5px 0 var(--ink)}.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}}
+.btn:active,.btn.s:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn[disabled]:hover,.btn[disabled]:active{transform:none;box-shadow:4px 4px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -151,7 +164,7 @@ const norm = j => ({
 });
 const isAdmin = () => location.hash === '#admin';
 
-let D = norm({}), W = null, authed = false, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
+let rendered = false, D = norm({}), W = null, authed = false, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
 
 function ranked(list) {
   const s = list.map((b, i) => ({...b, i})).sort((a, b) => b.pts - a.pts || a.i - b.i);
@@ -182,10 +195,10 @@ function render() {
       <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="5" aria-label="Plus 5 for ${esc(b.name)}">+5</button>
       <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="10" aria-label="Plus 10 for ${esc(b.name)}">+10</button>
       <button class="chip" type="button" data-a="edit" data-i="${b.i}" aria-label="Edit ${esc(b.name)}">Edit</button></div>` : '';
-    return `<li class="row ${cls[b.rank] || ''}">
+    return `<li class="row stamp ${cls[b.rank] || ''}" data-k="r:${esc(b.name)}" data-n="${b.pts}" data-w="${w}">
       <span class="badge" aria-label="Rank ${b.rank}">${b.rank}</span>
       <div><p class="name">${esc(b.name)}</p><div class="track" aria-hidden="true"><i style="width:${w}%"></i></div><p class="gap">${gap}</p>${ctl}</div>
-      <strong class="pts">${b.pts}<span>points</span></strong>
+      <strong class="pts"><em class="num">${b.pts}</em><span>points</span></strong>
     </li>`;
   }).join('');
   const L = data.log.slice(0, adm ? 30 : 6);
@@ -216,8 +229,8 @@ function render() {
   </div></header>
   <section class="board"><div class="wrap">${s.length ? `<ol>${rows}</ol>` : '<p class="empty">No batches yet.</p>'}</div></section>
   <section class="info"><div class="wrap${adm ? '' : ' solo'}">
-    ${adm ? `<div class="card hot"><h2>Update history</h2><div class="in"><p class="hint">Only you see this list. Visitors do not.</p>${log}</div></div>` : ''}
-    <div class="card"><h2>Pharmagazine points</h2><div class="in">
+    ${adm ? `<div class="card hot stamp" data-k="card:hist"><h2>Update history</h2><div class="in"><p class="hint">Only you see this list. Visitors do not.</p>${log}</div></div>` : ''}
+    <div class="card stamp" data-k="card:mag"><h2>Pharmagazine points</h2><div class="in">
       <p class="big"><b>50</b> point head start for your batch, before the first whistle.</p>
       <table class="mag"><thead><tr><th>What you send</th><th>Per student</th><th>Batch max</th></tr></thead>
       <tbody>${MAG.map(r => `<tr><td>${r[0]}${r[3] ? ' <span class="bonus">Bonus</span>' : ''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
@@ -227,6 +240,74 @@ function render() {
   <footer><div class="wrap">
     <p class="live"><i></i>PANACEA 2027 · Live scores · updated ${esc(data.updated)}</p>
   </div></footer>${pub}`;
+  motion();
+}
+
+/* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
+const seen = new Set(), shown = {};
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(el, a, b, ms, delay) {
+  el.textContent = a;
+  if (a === b) return;
+  const t0 = performance.now() + delay;
+  const step = now => {
+    const p = Math.min(1, Math.max(0, (now - t0) / ms));
+    el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function parts(el) { return {num: el.querySelector('.num'), bar: el.querySelector('.track i')}; }
+function settle(el) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  num.textContent = el.dataset.n; bar.style.transition = 'none'; bar.style.width = el.dataset.w + '%';
+  shown[el.dataset.k] = {n: +el.dataset.n, w: +el.dataset.w};
+}
+function hold(el) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  const p = shown[el.dataset.k] || {n: 0, w: 0};
+  num.textContent = p.n; bar.style.transition = 'none'; bar.style.width = p.w + '%';
+}
+function fill(el, fast, delay) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  const k = el.dataset.k, n = +el.dataset.n, w = +el.dataset.w, p = shown[k] || {n: 0, w: 0}, ms = fast ? 450 : 1100;
+  shown[k] = {n, w};
+  bar.style.transition = 'none'; bar.style.width = p.w + '%'; void bar.offsetWidth;
+  bar.style.transition = `width ${ms}ms cubic-bezier(.2,.8,.2,1) ${delay}ms`; bar.style.width = w + '%';
+  tween(num, p.n, n, ms, delay);
+}
+let pend = [], tick = false;
+function check() {
+  tick = false;
+  const vh = innerHeight, now = pend.filter(el => el.getBoundingClientRect().top < vh * .94);
+  if (!now.length) return;
+  pend = pend.filter(el => !now.includes(el));
+  let i = 0;
+  now.forEach(el => {
+    seen.add(el.dataset.k);
+    if (el.getBoundingClientRect().bottom < 0) { el.classList.add('in', 'again'); settle(el); return; }
+    el.style.setProperty('--d', i * 110 + 'ms'); el.classList.add('in'); fill(el, false, i * 110 + 250); i++;
+  });
+}
+function want() { if (!tick) { tick = true; requestAnimationFrame(check); } }
+addEventListener('scroll', want, {passive: true});
+addEventListener('resize', want);
+function motion() {
+  pend = [];
+  const els = [...document.querySelectorAll('.stamp')];
+  try {
+    els.forEach(el => {
+      if (calm()) { el.classList.add('in', 'again'); settle(el); seen.add(el.dataset.k); }
+      else if (seen.has(el.dataset.k)) { el.classList.add('in', 'again'); fill(el, true, 0); }
+      else { hold(el); pend.push(el); }
+    });
+    if (pend.length) { want(); setTimeout(want, 400); }
+  } catch (e) {
+    els.forEach(el => { el.classList.add('in', 'again'); settle(el); });
+  }
 }
 
 function toast(t, bad) {
@@ -248,7 +329,9 @@ async function loadPublic() {
   try {
     const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
-    D = norm(await r.json());
+    const nd = norm(await r.json());
+    if (rendered && JSON.stringify(nd) === JSON.stringify(D)) return;
+    D = nd; rendered = true;
     render();
   } catch (e) {
     if (!D.batches.length) $('#root').innerHTML = '<p style="padding:24px;font-weight:700">Could not load scores. Check that scores.json is in the same folder as index.html.</p>';
