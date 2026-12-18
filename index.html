@@ -71,6 +71,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justif
 footer p{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live i{width:10px;height:10px;border-radius:50%;background:var(--mari);border:2px solid var(--paper);display:inline-block}
+.info .solo{grid-template-columns:minmax(0,560px);justify-content:center}
 .big{margin:0 0 12px;font-weight:700;font-size:15px}
 .big b{font-family:'Archivo Black',Inter,sans-serif;font-weight:400;font-size:34px;line-height:1;color:var(--indigo);margin-right:6px;vertical-align:-3px}
 .mag th:nth-child(2),.mag th:nth-child(3){white-space:nowrap}
@@ -210,13 +211,12 @@ function render() {
       <p class="banner">PANACEA 2027 · URJASVA</p>
       <h1>Batch of<br>the year.</h1>
       <p class="hand">Live standings</p>
-      <p class="sub">Every 1st and 2nd place earns points for your batch. The highest total lifts the trophy.</p>
     </div>
     <div class="lead">${lead}</div>
   </div></header>
   <section class="board"><div class="wrap">${s.length ? `<ol>${rows}</ol>` : '<p class="empty">No batches yet.</p>'}</div></section>
-  <section class="info"><div class="wrap">
-    <div class="card hot"><h2>Latest updates</h2><div class="in">${log}</div></div>
+  <section class="info"><div class="wrap${adm ? '' : ' solo'}">
+    ${adm ? `<div class="card hot"><h2>Update history</h2><div class="in"><p class="hint">Only you see this list. Visitors do not.</p>${log}</div></div>` : ''}
     <div class="card"><h2>Pharmagazine points</h2><div class="in">
       <p class="big"><b>50</b> point head start for your batch, before the first whistle.</p>
       <table class="mag"><thead><tr><th>What you send</th><th>Per student</th><th>Batch max</th></tr></thead>
@@ -351,7 +351,7 @@ function resultDlg() {
   if (!bs.length) return toast('Add a batch first.', true);
   const opts = bs.map((b, i) => `<option value="${i}">${esc(b.name)}</option>`).join('');
   openDlg('Add result', `
-    <p class="hint">Pick the winners and the event level. The points are added and a line is posted under Latest updates.</p>
+    <p class="hint">Pick the winners and the event level. The points are added and a note is saved in your Update history (visitors don't see it).</p>
     <p class="lbl"><label for="f-ev">Event</label></p><input id="f-ev" maxlength="60" placeholder="e.g. Cricket (Boys)">
     <p class="lbl"><label for="f-t">Event level</label></p>
     <select id="f-t">${SCALE.map((s, i) => `<option value="${i}">${s[0]} · ${s[1]} / ${s[2]} points</option>`).join('')}<option value="c">Custom points</option></select>
