@@ -154,6 +154,28 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .podium.go .pn{opacity:1;transform:none}
 .podium.still .pb,.podium.still .pn{transition:none}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+/* hanging headline */
+h1.hang{position:relative;display:grid;width:max-content;max-width:100%;font-size:clamp(46px,11vw,96px);line-height:1;text-shadow:none;padding-top:13px;margin:0}
+.hang *{text-shadow:none}
+.hang .rail{position:absolute;left:-10px;right:-10px;top:0;height:13px;background:var(--paper);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);z-index:3}
+.hang .rail::before,.hang .rail::after{content:"";position:absolute;top:-2px;width:11px;height:11px;border-radius:50%;background:var(--mari);border:2.5px solid var(--ink)}
+.hang .rail::before{left:-9px}.hang .rail::after{right:-9px}
+.hrow{grid-area:1/1;align-self:start;display:flex;gap:.035em;position:relative}
+.hrow.r0{z-index:2}.hrow.r1{z-index:1;padding-left:.2em}
+.hsp{display:block;width:.3em}
+.lt{display:block;position:relative;transform-origin:50% 0;perspective:720px;cursor:grab;
+  animation:drop 2.4s ease-in-out var(--dd) both,idle var(--id) ease-in-out var(--ide) infinite alternate}
+.lt.still{animation:idle var(--id) ease-in-out var(--ide) infinite alternate}
+.str{display:block;position:relative;width:3px;height:var(--sl);margin:0 auto;background:linear-gradient(90deg,#fff 0 55%,#cdbfa5 55%)}
+.str::after{content:"";position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;border:2px solid var(--paper);border-radius:50%;box-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.lf{display:block;position:relative;height:.74em;line-height:.74;font-family:"Archivo Black","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--paper);transform-style:preserve-3d;
+  animation:turn var(--td) ease-in-out var(--tde) infinite alternate}
+.ly{position:absolute;left:0;top:0;pointer-events:none;transform:translateZ(calc(var(--k) * -.022em))}
+@keyframes drop{0%{transform:rotate(calc(var(--s) * 34deg));opacity:0}6%{opacity:1}22%{transform:rotate(calc(var(--s) * -21deg))}40%{transform:rotate(calc(var(--s) * 12deg))}56%{transform:rotate(calc(var(--s) * -6.5deg))}72%{transform:rotate(calc(var(--s) * 3deg))}86%{transform:rotate(calc(var(--s) * -1.2deg))}100%{transform:rotate(0)}}
+@keyframes idle{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(var(--a))}}
+@keyframes turn{from{transform:rotateY(-34deg) rotateX(7deg)}to{transform:rotateY(22deg) rotateX(-5deg)}}
+@media(max-width:600px){.hang .rail{left:-6px;right:-6px}}
 </style>
 </head>
 <body>
@@ -253,7 +275,7 @@ function render() {
   <header class="hero"><div class="wrap">
     <div>
       <p class="banner">PANACEA 2027 · URJASVA</p>
-      <h1>Batch of<br>the year.</h1>
+      ${hang()}
       <p class="hand">Live standings</p>
     </div>
     <div class="lead">${lead}</div>
@@ -274,6 +296,48 @@ function render() {
   motion();
   podium();
 }
+
+/* ---------- hanging 3D headline ---------- */
+const heroT0 = performance.now();
+let heroShown = false;
+const SIDE = ['#EF4338', '#E23E34', '#D6392F', '#C93429', '#BC2F25', '#AF2B21', '#A2271D', '#952319', '#881F16', '#171717'];
+function hang() {
+  const first = !heroShown; heroShown = true;
+  const now = performance.now(), el = (now - heroT0) / 1000;
+  let n = 0;
+  const row = (txt, r) => '<span class="hrow r' + r + '">' + [...txt].map(ch => {
+    if (ch === ' ') return '<span class="hsp"></span>';
+    const i = n++, dd = i * .07, dur = 2.4, idur = 4 + (i % 5) * .45, a = 1.5 + (i % 4) * .45, sgn = i % 2 ? 1 : -1;
+    const ide = (dd + dur) - el, tde = -(i * 1.3 + el);
+    const layers = SIDE.map((c, k) => '<span class="ly" style="--k:' + (k + 1) + ';color:' + c + '">' + esc(ch) + '</span>').join('');
+    return '<span class="lt' + (first ? '' : ' still') + '" style="--dd:' + dd.toFixed(2) + 's;--s:' + sgn + ';--a:' + a + 'deg;--id:' + idur + 's;--ide:' + ide.toFixed(2) + 's;--td:' + (6 + (i % 3)) + 's;--tde:' + tde.toFixed(2) + 's;--sl:' + (r ? '1.36em' : '.36em') + '">' +
+      '<i class="str"></i><span class="lf" aria-hidden="true">' + layers + esc(ch) + '</span></span>';
+  }).join('') + '</span>';
+  return '<h1 class="hang" aria-label="Batch of the year."><i class="rail"></i>' + row('Batch of', 0) + row('the year.', 1) + '</h1>';
+}
+function swing(lt, dir, amp) {
+  if (calm()) return;
+  const now = performance.now();
+  if (lt._t && now - lt._t < 500) return;
+  lt._t = now;
+  const f = (o, k) => ({offset: o, transform: 'rotate(' + (dir * amp * k) + 'deg)', easing: 'ease-in-out'});
+  lt.animate([f(.14, 1), f(.34, -.62), f(.54, .38), f(.76, -.2)], {duration: 1900, easing: 'ease-out'});
+}
+function spin(lf) {
+  if (calm() || !lf) return;
+  lf.animate([{transform: 'rotateY(-30deg)'}, {transform: 'rotateY(330deg)'}], {duration: 950, easing: 'cubic-bezier(.3,1.25,.5,1)'});
+}
+document.addEventListener('pointerover', e => {
+  const lt = e.target.closest && e.target.closest('.lt');
+  if (!lt || e.pointerType === 'touch' || (e.relatedTarget && lt.contains(e.relatedTarget))) return;
+  const r = lt.getBoundingClientRect();
+  swing(lt, e.clientX < r.left + r.width / 2 ? 1 : -1, 12);
+}, {passive: true});
+document.addEventListener('click', e => {
+  const lt = e.target.closest && e.target.closest('.lt');
+  if (!lt) return;
+  swing(lt, Math.random() < .5 ? 1 : -1, 20); spin(lt.querySelector('.lf'));
+});
 
 /* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
 const seen = new Set(), shown = {};
