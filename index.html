@@ -153,8 +153,7 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .podium.go .pb{height:calc(var(--bar) * var(--h))}
 .podium.go .pn{opacity:1;transform:none}
 .podium.still .pb,.podium.still .pn{transition:none}
-#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
-.fxp{position:absolute;left:0;top:0;display:block;line-height:0;will-change:transform,opacity}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 </style>
 </head>
 <body>
@@ -325,73 +324,126 @@ document.addEventListener('click', e => {
   if (!t || t.dataset.view === view) return;
   view = t.dataset.view; LS.set('pn_view', view); podPlay = view === 'pod'; render();
 });
-/* ---------- pharmacy confetti: click and tap bursts, cursor and finger trail ---------- */
-const fx = document.createElement('div');
-fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true'); document.body.appendChild(fx);
-const SH = {
-  cap: ['<svg width="34" height="17" viewBox="0 0 34 17"><path d="M17 1H9a7.5 7.5 0 0 0 0 15h8z" fill="#FFC629"/><path d="M17 1h8a7.5 7.5 0 0 1 0 15h-8z" fill="#EF4338"/><rect x="1" y="1" width="32" height="15" rx="7.5" fill="none" stroke="#171717" stroke-width="2"/><path d="M17 1v15" stroke="#171717" stroke-width="2"/></svg>', 34, 17],
-  tab: ['<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="#fff" stroke="#171717" stroke-width="2"/><path d="M3 11h16" stroke="#171717" stroke-width="2"/></svg>', 22, 22],
-  plus: ['<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 1h6v8h8v6h-8v8H9v-8H1V9h8z" fill="#fff" stroke="#171717" stroke-width="2" stroke-linejoin="round"/></svg>', 24, 24],
-  star: ['<svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1.5C14 8 16.5 11 24.5 13 16.5 15 14 18 13 24.5 12 18 9.5 15 1.5 13 9.5 11 12 8 13 1.5z" fill="#FFC629" stroke="#171717" stroke-width="2" stroke-linejoin="round"/></svg>', 26, 26]
-};
-const KINDS = ['cap', 'star', 'plus', 'tab', 'cap', 'star'];
+/* ---------- realistic effects: confetti pop on click or tap, sparkler trail on mouse or finger ---------- */
+const cv = document.createElement('canvas');
+cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+const cx = cv.getContext('2d');
+let VW = 0, VH = 0, ps = [], running = false, tPrev = 0;
+function fit() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  VW = innerWidth; VH = innerHeight; cv.width = Math.round(VW * d); cv.height = Math.round(VH * d);
+  cx.setTransform(d, 0, 0, d, 0, 0);
+}
+fit(); addEventListener('resize', fit);
 const fxOff = () => calm() || document.body.classList.contains('isadm');
-let live = 0;
-function piece(kind, x, y, vx, vy, g, T, spin, size, twinkle) {
-  if (live > 70) return;
-  const [svg, w, h] = SH[kind];
-  const el = document.createElement('i');
-  el.className = 'fxp'; el.innerHTML = svg; fx.appendChild(el); live++;
-  const kf = [];
-  for (let i = 0; i <= 16; i++) {
-    const s = i / 16, t = s * T / 1000;
-    const sc = size * (twinkle ? Math.sin(Math.PI * s) : Math.min(1, s / .08));
-    kf.push({
-      transform: `translate(${x + vx * t - w / 2}px,${y + vy * t + .5 * g * t * t - h / 2}px) rotate(${spin * s}deg) scale(${Math.max(sc, .01)})`,
-      opacity: twinkle || s <= .72 ? 1 : 1 - (s - .72) / .28
+const rnd = (a, b) => a + Math.random() * (b - a);
+const PAPER = [['#FFC629', '#CF9700'], ['#EF4338', '#A5281F'], ['#FFF4E3', '#C9BCA3'], ['#B9D9E8', '#7FA9BF'], ['#3424B8', '#201687'], ['#FFD95A', '#C29410'], ['#FFFFFF', '#BFB6A6']];
+function kick() {
+  if (running) return;
+  running = true; tPrev = performance.now(); requestAnimationFrame(frame);
+}
+function confetti(x, y, n) {
+  const m = .85 + Math.min(1, VW / 700) * .25;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + rnd(-.95, .95), v = rnd(700, 1750) * (Math.random() < .2 ? .55 : 1), c = PAPER[(Math.random() * PAPER.length) | 0], r = Math.random();
+    ps.push({
+      k: r < .13 ? 'r' : r < .3 ? 'd' : 'c', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      g: rnd(620, 820), drag: rnd(3.4, 5), rot: rnd(0, 6.28), vr: rnd(-9, 9), fp: rnd(0, 6.28), fs: rnd(5, 12), sway: rnd(25, 85), ph: rnd(0, 6.28),
+      w: (r < .13 ? rnd(3.5, 5) : rnd(6, 11)) * m, h: (r < .13 ? rnd(26, 46) : rnd(10, 17)) * m, c1: c[0], c2: c[1], age: 0, life: rnd(2.8, 4.4)
     });
   }
-  el.animate(kf, {duration: T, easing: 'linear'}).onfinish = () => { el.remove(); live--; };
-}
-const rnd = (a, b) => a + Math.random() * (b - a);
-function burst(x, y, n) {
-  for (let i = 0; i < n; i++) {
-    const a = -Math.PI / 2 + rnd(-1.25, 1.25), v = rnd(260, 560);
-    piece(KINDS[i % KINDS.length], x, y, Math.cos(a) * v, Math.sin(a) * v, 1500, rnd(1000, 1300), rnd(-520, 520), rnd(.85, 1.15), false);
+  for (let i = 0; i < 18; i++) {
+    const a = rnd(0, 6.283), v = rnd(140, 460);
+    ps.push({k: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, g: 520, age: 0, life: rnd(.3, .65), w: rnd(1.4, 2.4)});
   }
+  if (ps.length > 900) ps.splice(0, ps.length - 900);
+  kick();
 }
-let last = {x: 0, y: 0, t: 0, n: 0};
-function trail(x, y, gap) {
-  const now = performance.now();
-  if (Math.hypot(x - last.x, y - last.y) < gap || now - last.t < 45) return;
-  last = {x, y, t: now, n: last.n + 1};
-  const k = last.n % 7 === 0 ? 'cap' : last.n % 5 === 0 ? 'plus' : 'star';
-  piece(k, x, y, rnd(-35, 35), rnd(10, 50), k === 'cap' ? 900 : 160, k === 'cap' ? 900 : 720, rnd(-300, 300), k === 'star' ? rnd(.8, 1.2) : .95, k !== 'cap');
+function sparks(x0, y0, x1, y1) {
+  const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy);
+  if (d < 1.5) return;
+  const ux = dx / d, uy = dy / d, n = Math.min(5, Math.ceil(d / 9));
+  for (let i = 0; i < n; i++) {
+    const f = (i + 1) / n;
+    ps.push({k: 's', x: x0 + dx * f + rnd(-2, 2), y: y0 + dy * f + rnd(-2, 2), vx: -ux * rnd(30, 120) + rnd(-80, 80), vy: -uy * rnd(30, 120) + rnd(-100, 40), g: 560, age: 0, life: rnd(.45, .95), w: rnd(1.2, 2.2)});
+  }
+  if (ps.length > 900) ps.splice(0, ps.length - 900);
+  kick();
 }
+function frame(now) {
+  const dt = Math.min(.034, (now - tPrev) / 1000 || .016);
+  tPrev = now;
+  cx.clearRect(0, 0, VW, VH);
+  if (fxOff()) ps = [];
+  ps = ps.filter(p => {
+    p.age += dt;
+    if (p.age >= p.life || p.y > VH + 70) return false;
+    if (p.k === 's') {
+      p.vy += p.g * dt; p.vx *= Math.exp(-1.2 * dt);
+      const px = p.x, py = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
+      const a = p.age / p.life, col = a < .22 ? '#FFF3B0' : a < .5 ? '#FFC629' : a < .78 ? '#FF7A1A' : '#E5392B';
+      cx.lineCap = 'round';
+      cx.globalAlpha = (1 - a * a) * .3; cx.strokeStyle = '#FF9A1F'; cx.lineWidth = p.w * 3.6;
+      cx.beginPath(); cx.moveTo(p.x - p.vx * .03, p.y - p.vy * .03); cx.lineTo(p.x, p.y); cx.stroke();
+      cx.globalAlpha = 1 - a * a; cx.strokeStyle = col; cx.lineWidth = p.w * (1 - a * .5);
+      cx.beginPath(); cx.moveTo(p.x - p.vx * .045, p.y - p.vy * .045); cx.lineTo(p.x, p.y); cx.stroke();
+      return true;
+    }
+    const k = Math.exp(-p.drag * dt);
+    p.vx *= k; p.vy = p.vy * k + p.g * dt;
+    p.x += (p.vx + Math.sin(p.ph + p.age * p.fs * .5) * p.sway) * dt; p.y += p.vy * dt;
+    p.rot += p.vr * dt; p.vr *= Math.exp(-.35 * dt); p.fp += p.fs * dt;
+    const left = p.life - p.age, f = Math.cos(p.fp);
+    cx.globalAlpha = left < .5 ? left / .5 : 1;
+    cx.save(); cx.translate(p.x, p.y);
+    if (p.k === 'c') {
+      cx.rotate(p.rot); cx.scale(1, f); cx.fillStyle = f > 0 ? p.c1 : p.c2;
+      cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    } else if (p.k === 'd') {
+      cx.fillStyle = f > 0 ? p.c1 : p.c2;
+      cx.beginPath(); cx.ellipse(0, 0, p.w * .36, Math.max(.4, p.w * .36 * Math.abs(f)), p.rot, 0, 6.283); cx.fill();
+    } else {
+      cx.rotate(Math.sin(p.age * 2 + p.ph) * .5);
+      cx.strokeStyle = p.c1; cx.lineWidth = p.w; cx.lineCap = 'round'; cx.lineJoin = 'round';
+      cx.beginPath();
+      for (let i = 0; i <= 7; i++) {
+        const yy = -p.h / 2 + i * p.h / 7, xx = Math.sin(p.ph + p.age * p.fs * .9 + i * .9) * p.w * 1.4;
+        i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy);
+      }
+      cx.stroke();
+    }
+    cx.restore();
+    return true;
+  });
+  cx.globalAlpha = 1;
+  if (ps.length) requestAnimationFrame(frame); else running = false;
+}
+let mp = null, tp = null;
 addEventListener('pointermove', e => {
   if (e.pointerType !== 'mouse' || fxOff()) return;
-  trail(e.clientX, e.clientY, 24);
+  const now = performance.now();
+  if (mp && now - mp.t < 120) sparks(mp.x, mp.y, e.clientX, e.clientY);
+  mp = {x: e.clientX, y: e.clientY, t: now};
 }, {passive: true});
+document.documentElement.addEventListener('mouseleave', () => { mp = null; });
 addEventListener('pointerdown', e => {
   if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0) return;
-  burst(e.clientX, e.clientY, 10);
+  confetti(e.clientX, e.clientY, VW < 600 ? 60 : 80);
 }, {passive: true});
-let tp = null;
 addEventListener('touchstart', e => {
   if (fxOff() || !e.touches.length) return;
   const f = e.touches[0];
   tp = {sx: f.clientX, sy: f.clientY, x: f.clientX, y: f.clientY, t: Date.now(), moved: 0};
-  last = {x: f.clientX, y: f.clientY, t: 0, n: last.n};
 }, {passive: true});
 addEventListener('touchmove', e => {
   if (!tp || fxOff() || !e.touches.length) return;
   const f = e.touches[0];
+  sparks(tp.x, tp.y, f.clientX, f.clientY);
   tp.x = f.clientX; tp.y = f.clientY;
   tp.moved = Math.max(tp.moved, Math.hypot(f.clientX - tp.sx, f.clientY - tp.sy));
-  trail(f.clientX, f.clientY, 28);
 }, {passive: true});
 addEventListener('touchend', () => {
-  if (tp && !fxOff() && tp.moved < 10 && Date.now() - tp.t < 320) burst(tp.x, tp.y, 9);
+  if (tp && !fxOff() && tp.moved < 10 && Date.now() - tp.t < 320) confetti(tp.x, tp.y, 55);
   tp = null;
 }, {passive: true});
 addEventListener('touchcancel', () => { tp = null; }, {passive: true});
