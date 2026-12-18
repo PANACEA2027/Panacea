@@ -153,6 +153,14 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .podium.go .pb{height:calc(var(--bar) * var(--h))}
 .podium.go .pn{opacity:1;transform:none}
 .podium.still .pb,.podium.still .pn{transition:none}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.ring{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+.ring::before{content:"";position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px var(--paper);transition:width .18s ease,height .18s ease,left .18s ease,top .18s ease,border-color .18s ease,background-color .18s ease}
+.ring.on{opacity:1}
+.ring.big::before{left:-30px;top:-30px;width:60px;height:60px;border-color:var(--verm);background:rgba(255,198,41,.4)}
+.ring.down::before{left:-11px;top:-11px;width:22px;height:22px;background:var(--mari)}
+.bit{position:absolute;left:0;top:0;border:2px solid var(--ink);will-change:transform,opacity}
+.pulse{position:absolute;width:28px;height:28px;border-radius:50%;border:3px solid var(--mari);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink)}
 </style>
 </head>
 <body>
@@ -323,6 +331,78 @@ document.addEventListener('click', e => {
   if (!t || t.dataset.view === view) return;
   view = t.dataset.view; LS.set('pn_view', view); podPlay = view === 'pod'; render();
 });
+/* ---------- cursor ring, click bursts, touch ripple and finger trail ---------- */
+const fx = document.createElement('div');
+fx.id = 'fx'; fx.setAttribute('aria-hidden', 'true'); document.body.appendChild(fx);
+const BITS = ['#FFC629', '#EF4338', '#3424B8', '#FFFFFF'], HOT = '.row,.card,.pc,.seg button,button,a';
+const fxOff = () => calm() || document.body.classList.contains('isadm');
+let live = 0, ring = null, rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
+function bit(x, y, size, color, to, ms, spin) {
+  if (live > 60) return;
+  const el = document.createElement('i');
+  el.className = 'bit'; el.style.cssText = `width:${size}px;height:${size}px;background:${color}`;
+  fx.appendChild(el); live++;
+  const h = size / 2;
+  el.animate([
+    {transform: `translate(${x - h}px,${y - h}px) rotate(0deg) scale(1)`, opacity: 1, easing: 'cubic-bezier(.15,.8,.3,1)'},
+    {transform: `translate(${x + to[0] * .75 - h}px,${y + to[1] * .75 - h}px) rotate(${spin * .7}deg) scale(1)`, opacity: 1, offset: .6},
+    {transform: `translate(${x + to[0] - h}px,${y + to[1] - h}px) rotate(${spin}deg) scale(.5)`, opacity: 0}
+  ], {duration: ms, easing: 'linear'}).onfinish = () => { el.remove(); live--; };
+}
+function burst(x, y, n) {
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * .5, d = 38 + Math.random() * 52;
+    bit(x, y, 12 + Math.round(Math.random() * 6), BITS[i % 4], [Math.cos(a) * d, Math.sin(a) * d], 600 + Math.random() * 260, (Math.random() - .5) * 420);
+  }
+}
+function pulse(x, y) {
+  const el = document.createElement('i');
+  el.className = 'pulse'; el.style.cssText = `left:${x - 14}px;top:${y - 14}px`;
+  fx.appendChild(el);
+  el.animate([{transform: 'scale(.4)', opacity: 1}, {transform: 'scale(3.6)', opacity: 0}], {duration: 650, easing: 'cubic-bezier(.2,.7,.3,1)'}).onfinish = () => el.remove();
+}
+function ringLoop() {
+  rx += (tx - rx) * .22; ry += (ty - ry) * .22;
+  ring.style.transform = `translate(${rx}px,${ry}px)`;
+  raf = Math.abs(tx - rx) + Math.abs(ty - ry) > .3 ? requestAnimationFrame(ringLoop) : 0;
+}
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || fxOff()) return;
+  if (!ring) { ring = document.createElement('div'); ring.className = 'ring'; fx.appendChild(ring); }
+  tx = e.clientX; ty = e.clientY;
+  if (!ring.classList.contains('on')) { rx = tx; ry = ty; ring.style.transform = `translate(${rx}px,${ry}px)`; }
+  ring.classList.add('on');
+  ring.classList.toggle('big', !!(e.target.closest && e.target.closest(HOT)));
+  if (!raf) raf = requestAnimationFrame(ringLoop);
+}, {passive: true});
+document.documentElement.addEventListener('mouseleave', () => ring && ring.classList.remove('on'));
+addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0) return;
+  if (ring) ring.classList.add('down');
+  burst(e.clientX, e.clientY, 10);
+}, {passive: true});
+addEventListener('pointerup', () => ring && ring.classList.remove('down'), {passive: true});
+let tp = null;
+addEventListener('touchstart', e => {
+  if (fxOff() || !e.touches.length) return;
+  const f = e.touches[0];
+  tp = {x: f.clientX, y: f.clientY, sx: f.clientX, sy: f.clientY, t: Date.now(), moved: 0, n: 0};
+  pulse(f.clientX, f.clientY);
+}, {passive: true});
+addEventListener('touchmove', e => {
+  if (!tp || fxOff() || !e.touches.length) return;
+  const f = e.touches[0], d = Math.hypot(f.clientX - tp.x, f.clientY - tp.y);
+  tp.moved = Math.max(tp.moved, Math.hypot(f.clientX - tp.sx, f.clientY - tp.sy));
+  if (d < 34) return;
+  tp.x = f.clientX; tp.y = f.clientY; tp.n++;
+  bit(f.clientX, f.clientY, 14, BITS[tp.n % 3], [(Math.random() - .5) * 26, 16 + Math.random() * 22], 650, (Math.random() - .5) * 300);
+}, {passive: true});
+addEventListener('touchend', () => {
+  if (tp && !fxOff() && tp.moved < 10 && Date.now() - tp.t < 320) burst(tp.x, tp.y, 8);
+  tp = null;
+}, {passive: true});
+addEventListener('touchcancel', () => { tp = null; }, {passive: true});
+
 let pend = [], tick = false;
 function check() {
   tick = false;
