@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch of the Year · PANACEA 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&family=Kalam:wght@700&display=swap">
+<style>
+:root{--paper:#FFF4E3;--ink:#171717;--indigo:#3424B8;--mari:#FFC629;--verm:#EF4338;--blue:#B9D9E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+h1,h2,.name,.pts,.badge,.lead b{font-family:"Archivo Black","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;font-weight:400}
+button{font:800 14px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.btn{background:var(--mari);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 20px;min-height:44px;border-radius:999px}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--indigo);color:var(--paper);padding:30px 0 100px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.banner{display:inline-block;background:var(--mari);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;margin:0 0 20px}
+h1{font-size:clamp(46px,11vw,96px);line-height:.95;margin:0;text-shadow:6px 6px 0 var(--verm)}
+.hand{font-family:Kalam,cursive;font-weight:700;color:var(--mari);font-size:clamp(24px,5vw,34px);text-transform:uppercase;display:inline-block;transform:rotate(-4deg);margin:16px 0 2px}
+.sub{max-width:32em;margin:4px 0 0;font-size:15px;opacity:.92}
+.lead{width:clamp(140px,26vw,200px);aspect-ratio:1;border-radius:50%;background:var(--mari);color:var(--ink);border:6px solid var(--paper);box-shadow:8px 8px 0 var(--ink);display:grid;place-content:center;text-align:center;padding:14px;transform:rotate(5deg)}
+.lead small{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.lead b{font-size:clamp(17px,3.4vw,24px);line-height:1.02;margin:4px 0;overflow-wrap:anywhere}
+.lead span{font-weight:800;font-size:14px}
+@media(max-width:600px){.hero{padding-top:22px}.hero .wrap{grid-template-columns:1fr}.lead{justify-self:end;margin-top:-6px;width:150px}}
+
+.board{margin-top:-70px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 18px}
+.row.first{background:var(--mari)}
+.badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.first .badge{background:var(--indigo);color:var(--paper)}
+.second .badge{background:var(--verm);color:#fff}
+.third .badge{background:var(--blue)}
+.name{font-size:clamp(19px,4.6vw,27px);line-height:1.05;margin:0;overflow-wrap:anywhere}
+.track{height:12px;border:2px solid var(--ink);background:var(--paper);margin:9px 0 5px}
+.track i{display:block;height:100%;background:var(--indigo);transition:width .6s ease}
+.first .track{background:#fff}
+.gap{font-size:13px;font-weight:700;margin:0}
+.pts{font-size:clamp(32px,7.5vw,48px);line-height:.95;text-align:right}
+.pts span{display:block;font:800 11px Inter,sans-serif;letter-spacing:.1em;margin-top:4px}
+.empty{background:#fff;border:3px solid var(--ink);padding:24px;font-weight:700}
+@media(max-width:420px){.row{gap:10px;padding:12px 14px}.badge{width:42px;height:42px;font-size:20px}}
+
+.info{padding:44px 0 10px}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;align-items:start}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.card h2{margin:0;background:var(--indigo);color:var(--paper);font-size:20px;padding:12px 16px;border-bottom:3px solid var(--ink)}
+.card.hot h2{background:var(--verm)}
+.card .in{padding:14px 16px}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:9px 0;border-bottom:1.5px dashed #c9c0b2;font-weight:600;font-size:15px}
+.log li:last-child{border:0}
+.log time{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5a5a5a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1.5px dashed #c9c0b2}
+th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+td:not(:first-child),th:not(:first-child){text-align:right;font-weight:800}
+.note{background:var(--blue);border:2px solid var(--ink);padding:10px 12px;font-size:14px;margin:14px 0 0}
+
+footer{background:var(--indigo);color:var(--paper);margin-top:44px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--mari);border:2px solid var(--paper);display:inline-block}
+footer a{color:var(--paper);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.s{background:#fff;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);font-size:13px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.adm{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+.adm .wrap{padding-top:10px;padding-bottom:12px;display:grid;gap:10px}
+@media(max-width:700px){.adm{position:static}}
+.adm h2{font-size:17px;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.adm h2 small{font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.adm .bt{display:flex;flex-wrap:wrap;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{min-height:38px;min-width:46px;padding:0 10px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:13px}
+.chip.pl{background:var(--mari)}
+.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.log li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.log .x{flex:none;min-height:32px;min-width:32px;border:2px solid var(--ink);background:#fff;font-size:16px;padding:0}
+.pub{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--mari);border-top:3px solid var(--ink);padding:10px 0}
+.pub .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pub p{margin:0;font-weight:800;font-size:14px}
+.pub .acts{display:flex;gap:10px;flex-wrap:wrap}
+body.isadm{padding-bottom:84px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:#fff;border:3px solid var(--mari);padding:12px 16px;font-weight:700;font-size:14px;display:none;box-shadow:5px 5px 0 var(--ink)}
+#toast.bad{background:var(--verm);border-color:var(--ink)}
+dialog{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:92vh;background:var(--paper);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(23,23,23,.6)}
+.dh{background:var(--indigo);color:var(--paper);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh h2{margin:0;font-size:20px}
+.db{padding:16px 18px;overflow:auto;flex:1}
+.df{padding:14px 18px;border-top:3px solid var(--ink);background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+input,select{font:600 16px Inter,sans-serif;border:2px solid var(--ink);padding:8px 10px;min-height:44px;background:#fff;color:var(--ink);width:100%;border-radius:0;margin-bottom:12px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{margin:0;font-weight:700;font-size:14px;min-height:1.4em}
+.status.bad{color:#b3261e}
+.hint{font-size:13px;margin:0 0 12px}
+details{font-size:14px;margin:0 0 14px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+details ol{margin:6px 0 0;padding-left:20px;display:block;list-style:decimal}
+details li{margin:4px 0}
+.danger{background:#fff;color:var(--verm);border-color:var(--verm);box-shadow:3px 3px 0 var(--verm)}
+</style>
+</head>
+<body>
+<main id="root"></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const REPO0 = 'explorehirulkaraditya/PANACEA-';
+const BRANCH = 'main', FILE = 'scores.json';
+const SCALE = [['Hard', 10, 6], ['Moderate', 5, 3], ['Easy', 3, 2]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int = v => Math.max(0, Math.round(+v || 0));
+const LS = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const guessRepo = () => {
+  const h = location.hostname, p = location.pathname.split('/').filter(Boolean)[0];
+  return h.endsWith('.github.io') && p ? h.split('.')[0] + '/' + decodeURIComponent(p) : REPO0;
+};
+const cfg = () => ({token: LS.get('pn_token'), repo: LS.get('pn_repo') || guessRepo()});
+const today = () => new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'});
+const todayShort = () => new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata'});
+const norm = j => ({
+  updated: String(j.updated || ''),
+  batches: (j.batches || []).map(b => ({name: String(b.name), pts: int(b.pts)})),
+  log: (j.log || []).slice(0, 30).map(l => ({d: String(l.d || ''), note: String(l.note || '')}))
+});
+const isAdmin = () => location.hash === '#admin';
+
+let D = norm({}), W = null, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
+
+function ranked(list) {
+  const s = list.map((b, i) => ({...b, i})).sort((a, b) => b.pts - a.pts || a.i - b.i);
+  let r = 0;
+  s.forEach((b, k) => { if (k === 0 || b.pts !== s[k - 1].pts) r = k + 1; b.rank = r; });
+  s.forEach(b => { b.tie = s.filter(x => x.pts === b.pts).length > 1; });
+  return s;
+}
+
+function render() {
+  const adm = isAdmin();
+  const data = adm && W ? W : D;
+  document.body.classList.toggle('isadm', adm);
+  const s = ranked(data.batches);
+  const max = s.length ? s[0].pts : 0;
+  const tops = s.filter(b => b.rank === 1);
+  const cls = ['', 'first', 'second', 'third'];
+  const lead = !s.length ? '<small>No scores yet</small>'
+    : tops.length > 1 ? `<small>Tied at the top</small><b>${tops.length} batches</b><span>${max} pts each</span>`
+    : `<small>Leading</small><b>${esc(s[0].name)}</b><span>${s[0].pts} pts</span>`;
+  const rows = s.map(b => {
+    const w = max > 0 ? Math.max(2, b.pts / max * 100) : 0;
+    const gap = b.rank === 1 ? (b.tie ? 'Joint leader' : (s[1] ? `Ahead by ${b.pts - s[1].pts}` : 'Leader'))
+      : `${max - b.pts} behind the leader${b.tie ? ' · tied' : ''}`;
+    const ctl = adm ? `<div class="ctl">
+      <button class="chip" type="button" data-a="pts" data-i="${b.i}" data-v="-1" aria-label="Minus 1 for ${esc(b.name)}">−1</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="1" aria-label="Plus 1 for ${esc(b.name)}">+1</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="5" aria-label="Plus 5 for ${esc(b.name)}">+5</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="10" aria-label="Plus 10 for ${esc(b.name)}">+10</button>
+      <button class="chip" type="button" data-a="edit" data-i="${b.i}" aria-label="Edit ${esc(b.name)}">Edit</button></div>` : '';
+    return `<li class="row ${cls[b.rank] || ''}">
+      <span class="badge" aria-label="Rank ${b.rank}">${b.rank}</span>
+      <div><p class="name">${esc(b.name)}</p><div class="track" aria-hidden="true"><i style="width:${w}%"></i></div><p class="gap">${gap}</p>${ctl}</div>
+      <strong class="pts">${b.pts}<span>points</span></strong>
+    </li>`;
+  }).join('');
+  const L = data.log.slice(0, adm ? 30 : 6);
+  const log = L.length ? `<ul class="log">${L.map((l, i) => `<li><span>${l.d ? `<time>${esc(l.d)}</time>` : ''}${esc(l.note)}</span>${adm ? `<button class="x" type="button" data-a="dlog" data-i="${i}" aria-label="Remove this update">×</button>` : ''}</li>`).join('')}</ul>`
+    : '<p style="margin:0;font-weight:600">Results will show here as events finish.</p>';
+  const c = cfg();
+  const bar = adm ? `<div class="adm"><div class="wrap">
+      <h2>Admin panel <small>${loadErr ? esc(loadErr) : c.token ? 'Connected to ' + esc(c.repo) : 'Not connected. Open Settings and paste your GitHub token.'}</small></h2>
+      <div class="bt">
+        <button class="btn" type="button" data-a="result">+ Add result</button>
+        <button class="btn s" type="button" data-a="addb">Add batch</button>
+        <button class="btn s" type="button" data-a="reset">Reset scores</button>
+        <button class="btn s" type="button" data-a="settings">Settings</button>
+        <button class="btn s" type="button" data-a="aud">View as audience</button>
+      </div></div></div>` : '';
+  const pub = adm && dirty ? `<div class="pub"><div class="wrap">
+      <p>Not published yet${lastMsg ? ' · ' + esc(lastMsg) : ''}</p>
+      <div class="acts"><button class="btn s" type="button" data-a="undo">Undo</button><button class="btn s" type="button" data-a="discard">Discard all</button><button class="btn" type="button" data-a="publish" id="pubbtn" ${busy ? 'disabled' : ''}>${busy ? 'Publishing…' : 'Publish'}</button></div>
+    </div></div>` : '';
+  $('#root').innerHTML = `${bar}
+  <header class="hero"><div class="wrap">
+    <div>
+      <p class="banner">PANACEA 2027 · URJASVA</p>
+      <h1>Batch of<br>the year.</h1>
+      <p class="hand">Live standings</p>
+      <p class="sub">Every 1st and 2nd place earns points for your batch. The highest total lifts the trophy.</p>
+    </div>
+    <div class="lead">${lead}</div>
+  </div></header>
+  <section class="board"><div class="wrap">${s.length ? `<ol>${rows}</ol>` : '<p class="empty">No batches yet.</p>'}</div></section>
+  <section class="info"><div class="wrap">
+    <div class="card hot"><h2>Latest updates</h2><div class="in">${log}</div></div>
+    <div class="card"><h2>How points work</h2><div class="in">
+      <table><thead><tr><th>Event tier</th><th>1st</th><th>2nd</th></tr></thead>
+      <tbody>${SCALE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      <p class="note"><b>Note:</b> Only 1st and 2nd place score. Fun games carry no points. Tied batches share a rank; the tie-break rule will be announced.</p>
+    </div></div>
+  </div></section>
+  <footer><div class="wrap">
+    <p class="live"><i></i>PANACEA 2027 · Live scores · updated ${esc(data.updated)}</p>
+    ${adm ? '' : '<a href="#admin" id="adminlink">Admin</a>'}
+  </div></footer>${pub}`;
+}
+
+function toast(t, bad) {
+  const e = $('#toast');
+  e.textContent = t; e.className = bad ? 'bad' : ''; e.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, bad ? 9000 : 5000);
+}
+
+/* ---------- loading ---------- */
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+function api(method, body, q) {
+  const {token, repo} = cfg();
+  const h = {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token};
+  if (body) h['Content-Type'] = 'application/json';
+  return fetch(`https://api.github.com/repos/${repo}/contents/${FILE}` + (q || ''), {method, headers: h, body, cache: 'no-store'});
+}
+async function loadPublic() {
+  try {
+    const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    D = norm(await r.json());
+    render();
+  } catch (e) {
+    if (!D.batches.length) $('#root').innerHTML = '<p style="padding:24px;font-weight:700">Could not load scores. Check that scores.json is in the same folder as index.html.</p>';
+  }
+}
+async function loadAdmin() {
+  loadErr = '';
+  const {token} = cfg();
+  if (token) {
+    try {
+      const r = await api('GET', null, '?ref=' + BRANCH);
+      if (r.status === 401) loadErr = 'GitHub rejected the token. Open Settings and paste a new one.';
+      else if (r.status === 404) loadErr = 'Cannot find ' + FILE + ' in ' + cfg().repo + '. Check Settings.';
+      else if (!r.ok) loadErr = 'GitHub answered with error ' + r.status + '.';
+      else {
+        const j = await r.json();
+        W = norm(JSON.parse(b64d(j.content)));
+        sha = j.sha; D = norm(W); dirty = false; undo = [];
+        render();
+        return;
+      }
+    } catch (e) { loadErr = 'Could not reach GitHub. Check your internet connection.'; }
+  }
+  try {
+    const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    W = norm(await r.json()); D = norm(W); sha = null;
+  } catch (e) { W = norm({}); }
+  render();
+}
+
+/* ---------- editing ---------- */
+function mutate(fn, msg) {
+  undo.push(JSON.stringify(W)); if (undo.length > 60) undo.shift();
+  fn(W); W.updated = today(); dirty = true; lastMsg = msg || ''; render();
+}
+function doUndo() {
+  if (!undo.length) return;
+  W = JSON.parse(undo.pop()); dirty = undo.length > 0; lastMsg = ''; render();
+}
+function serialize(w) {
+  const arr = (a, f) => a.length ? '[\n' + a.map(x => '    ' + f(x)).join(',\n') + '\n  ]' : '[]';
+  return '{\n  "updated": ' + JSON.stringify(w.updated) + ',\n  "batches": ' + arr(w.batches, b => JSON.stringify({name: b.name, pts: b.pts})) +
+    ',\n  "log": ' + arr(w.log, l => JSON.stringify({d: l.d, note: l.note})) + '\n}\n';
+}
+async function publish() {
+  const {token, repo} = cfg();
+  if (!token) { toast('Paste your GitHub token in Settings first.', true); settingsDlg(); return; }
+  busy = true; render();
+  try {
+    const g = await api('GET', null, '?ref=' + BRANCH);
+    if (g.status === 401) throw new Error('GitHub rejected the token. Make a new one in Settings.');
+    if (g.status === 404) throw new Error('Cannot find ' + FILE + ' in ' + repo + '. Check the repository name, and that the token can access it.');
+    if (!g.ok) throw new Error('GitHub answered with error ' + g.status + '.');
+    const cur = await g.json();
+    if (sha && cur.sha !== sha) throw new Error('scores.json was changed somewhere else since you opened this page. Reload, then redo your change.');
+    const p = await api('PUT', JSON.stringify({message: 'Update scores · ' + W.updated + (lastMsg ? ' · ' + lastMsg : ''), content: b64e(serialize(W)), sha: cur.sha, branch: BRANCH}));
+    if (p.status === 403 || p.status === 404) throw new Error('The token can read but not save. Give it Contents: Read and write.');
+    if (p.status === 409 || p.status === 422) throw new Error('GitHub says the file changed at the same moment. Reload, then redo your change.');
+    if (!p.ok) throw new Error('GitHub answered with error ' + p.status + '.');
+    const r = await p.json();
+    sha = r.content.sha; D = norm(W); dirty = false; undo = []; lastMsg = '';
+    busy = false; render();
+    toast('Published. The public page updates in about a minute.');
+  } catch (e) {
+    busy = false; render();
+    toast(String(e.message || e).startsWith('Failed') || e instanceof TypeError ? 'Could not reach GitHub. Check your internet connection.' : e.message, true);
+  }
+}
+
+/* ---------- dialogs ---------- */
+const dlg = document.createElement('dialog');
+document.body.appendChild(dlg);
+let okFn = null, extra = {};
+function openDlg(title, body, okLabel, fn, ex) {
+  okFn = fn; extra = ex || {};
+  dlg.innerHTML = `<div class="dh"><h2>${esc(title)}</h2><button class="btn s" type="button" data-d="x">Close</button></div>
+    <div class="db">${body}<p class="status" id="dst" role="status"></p></div>
+    ${okLabel ? `<div class="df"><div class="acts"><button class="btn s" type="button" data-d="x">Cancel</button><button class="btn" type="button" data-d="ok">${esc(okLabel)}</button></div></div>` : ''}`;
+  if (!dlg.open) dlg.showModal();
+}
+const dstat = (t, bad) => { const e = $('#dst'); if (e) { e.textContent = t; e.className = 'status' + (bad ? ' bad' : ''); } };
+dlg.addEventListener('click', e => {
+  const t = e.target.closest('[data-d]');
+  if (!t) return;
+  const k = t.dataset.d;
+  if (k === 'x') dlg.close(); else if (k === 'ok') okFn && okFn(); else extra[k] && extra[k]();
+});
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && okFn) { e.preventDefault(); okFn(); } });
+dlg.addEventListener('change', e => {
+  if (e.target.id === 'f-t') { const c = $('#cust'); if (c) c.style.display = e.target.value === 'c' ? 'grid' : 'none'; }
+});
+
+function resultDlg() {
+  const bs = W.batches;
+  if (!bs.length) return toast('Add a batch first.', true);
+  const opts = bs.map((b, i) => `<option value="${i}">${esc(b.name)}</option>`).join('');
+  openDlg('Add result', `
+    <p class="hint">Pick the winners and the event level. The points are added and a line is posted under Latest updates.</p>
+    <p class="lbl"><label for="f-ev">Event</label></p><input id="f-ev" maxlength="60" placeholder="e.g. Cricket (Boys)">
+    <p class="lbl"><label for="f-t">Event level</label></p>
+    <select id="f-t">${SCALE.map((s, i) => `<option value="${i}">${s[0]} · ${s[1]} / ${s[2]} points</option>`).join('')}<option value="c">Custom points</option></select>
+    <div class="two" id="cust" style="display:none"><div><p class="lbl"><label for="c1">1st gets</label></p><input id="c1" type="number" inputmode="numeric" min="0" value="10"></div><div><p class="lbl"><label for="c2">2nd gets</label></p><input id="c2" type="number" inputmode="numeric" min="0" value="6"></div></div>
+    <p class="lbl"><label for="f-1">1st place</label></p><select id="f-1">${opts}</select>
+    <p class="lbl"><label for="f-2">2nd place</label></p><select id="f-2"><option value="-1">No 2nd place</option>${opts}</select>
+    <p class="lbl"><label for="f-d">Date shown</label></p><input id="f-d" maxlength="20" value="${esc(todayShort())}">`,
+    'Add points', () => {
+      const ev = $('#f-ev').value.trim(), t = $('#f-t').value, i1 = +$('#f-1').value, i2 = +$('#f-2').value, d = $('#f-d').value.trim();
+      const p1 = t === 'c' ? int($('#c1').value) : SCALE[+t][1], p2 = t === 'c' ? int($('#c2').value) : SCALE[+t][2];
+      if (!ev) return dstat('Type the event name.', true);
+      if (i2 >= 0 && i1 === i2) return dstat('1st and 2nd must be different batches.', true);
+      const n1 = W.batches[i1].name, n2 = i2 >= 0 ? W.batches[i2].name : '';
+      mutate(w => {
+        w.batches[i1].pts += p1; if (i2 >= 0) w.batches[i2].pts += p2;
+        w.log.unshift({d, note: `${ev}: ${n1} 1st (+${p1})` + (i2 >= 0 ? `, ${n2} 2nd (+${p2})` : '')});
+        w.log = w.log.slice(0, 30);
+      }, ev);
+      dlg.close();
+    });
+}
+function addDlg() {
+  openDlg('Add batch', `<p class="lbl"><label for="f-n">Batch name</label></p><input id="f-n" maxlength="40" placeholder="e.g. BPharma 5">
+    <p class="lbl"><label for="f-p">Starting points</label></p><input id="f-p" type="number" inputmode="numeric" min="0" value="0">`,
+    'Add batch', () => {
+      const n = $('#f-n').value.trim(), p = int($('#f-p').value);
+      if (!n) return dstat('Type the batch name.', true);
+      if (W.batches.some(b => b.name.toLowerCase() === n.toLowerCase())) return dstat('That batch is already on the table.', true);
+      mutate(w => w.batches.push({name: n, pts: p}), n + ' added'); dlg.close();
+    });
+}
+function editDlg(i) {
+  const b = W.batches[i];
+  openDlg('Edit batch', `<p class="lbl"><label for="f-n">Batch name</label></p><input id="f-n" maxlength="40" value="${esc(b.name)}">
+    <p class="lbl"><label for="f-p">Total points</label></p><input id="f-p" type="number" inputmode="numeric" min="0" value="${b.pts}">
+    <button class="btn s danger" type="button" data-d="del">Remove this batch</button>`,
+    'Save', () => {
+      const n = $('#f-n').value.trim(), p = int($('#f-p').value);
+      if (!n) return dstat('The name cannot be empty.', true);
+      mutate(w => { w.batches[i].name = n; w.batches[i].pts = p; }, n + ' edited'); dlg.close();
+    }, {del: () => {
+      if (!confirm('Remove ' + b.name + ' from the table?')) return;
+      mutate(w => w.batches.splice(i, 1), b.name + ' removed'); dlg.close();
+    }});
+}
+function settingsDlg() {
+  const c = cfg();
+  openDlg('Settings', `
+    <p class="hint">Scores are saved by committing <b>scores.json</b> to your GitHub repository. This needs a token, which stays in this browser only.</p>
+    <details><summary>How to make the token (once)</summary><ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Name: PANACEA scores. Expiration: 90 days.</li>
+      <li>Repository access: <b>Only select repositories</b>, then choose your PANACEA repository.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+      <li>Click Generate token, copy it, paste it below.</li></ol></details>
+    <p class="lbl"><label for="s-r">Repository (owner/name)</label></p><input id="s-r" value="${esc(c.repo)}" autocapitalize="off" autocomplete="off">
+    <p class="lbl"><label for="s-t">GitHub token</label></p><input id="s-t" type="password" autocomplete="off" placeholder="${c.token ? 'A token is saved. Paste a new one to replace it.' : 'github_pat_…'}">
+    <button class="btn s" type="button" data-d="test">Test connection</button> <button class="btn s danger" type="button" data-d="rm">Remove token</button>`,
+    'Save settings', () => { saveSet(); dlg.close(); reloadAdmin(); }, {
+      test: async () => {
+        saveSet(); dstat('Testing…');
+        if (!cfg().token) return dstat('Paste a token first.', true);
+        try {
+          const r = await api('GET', null, '?ref=' + BRANCH);
+          dstat(r.ok ? 'Connected. The token works.' : r.status === 401 ? 'GitHub rejected this token.' : r.status === 404 ? 'Repository or scores.json not found. Check the name and the token access.' : 'GitHub answered with error ' + r.status + '.', !r.ok);
+        } catch (e) { dstat('Could not reach GitHub.', true); }
+      },
+      rm: () => { LS.del('pn_token'); dstat('Token removed from this browser.'); }
+    });
+}
+function saveSet() {
+  const r = $('#s-r').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), t = $('#s-t').value.trim();
+  if (/^[\w.-]+\/[\w.-]+$/.test(r)) LS.set('pn_repo', r);
+  if (t) LS.set('pn_token', t);
+}
+function reloadAdmin() {
+  if (dirty && !confirm('You have unpublished changes. Reload and lose them?')) { render(); return; }
+  loadAdmin();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if (!t || !isAdmin() || !W) return;
+  const a = t.dataset.a, i = +t.dataset.i;
+  if (a === 'pts') { const b = W.batches[i], v = +t.dataset.v; if (v < 0 && b.pts === 0) return; mutate(w => { w.batches[i].pts = Math.max(0, w.batches[i].pts + v); }, (v > 0 ? '+' : '−') + Math.abs(v) + ' ' + b.name); }
+  else if (a === 'edit') editDlg(i);
+  else if (a === 'result') resultDlg();
+  else if (a === 'addb') addDlg();
+  else if (a === 'reset') { if (confirm('Set every batch back to 0 points?')) mutate(w => w.batches.forEach(b => { b.pts = 0; }), 'All scores reset'); }
+  else if (a === 'settings') settingsDlg();
+  else if (a === 'undo') doUndo();
+  else if (a === 'discard') { if (confirm('Throw away all unpublished changes?')) loadAdmin(); }
+  else if (a === 'publish') publish();
+  else if (a === 'dlog') mutate(w => w.log.splice(i, 1), 'Update removed');
+  else if (a === 'aud') { if (dirty && !confirm('You have unpublished changes. Leave without publishing?')) return; dirty = false; location.hash = ''; location.reload(); }
+});
+addEventListener('hashchange', () => location.reload());
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+if (isAdmin()) loadAdmin(); else loadPublic();
+setInterval(() => { if (!isAdmin() && !document.hidden) loadPublic(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!isAdmin() && !document.hidden) loadPublic(); });
+}
+</script>
+</body>
+</html>
