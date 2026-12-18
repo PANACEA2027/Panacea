@@ -5,8 +5,8 @@
     {"name":"PhD","pts":14},
     {"name":"M.Pharm 1 st year","pts":16},
     {"name":"B.Pharm 1st year","pts":50},
-    {"name":"B.Pharm 3rd year","pts":91},
-    {"name":"B.Pharm 4th year","pts":60},
+    {"name":"B.Pharm 3rd year","pts":12},
+    {"name":"B.Pharm 4th year","pts":0},
     {"name":"M.Pharm 2nd  year","pts":9}
   ],
   "log": []
