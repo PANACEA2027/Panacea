@@ -71,6 +71,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justif
 footer p{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live i{width:10px;height:10px;border-radius:50%;background:var(--mari);border:2px solid var(--paper);display:inline-block}
+.big{margin:0 0 12px;font-weight:700;font-size:15px}
+.big b{font-family:'Archivo Black',Inter,sans-serif;font-weight:400;font-size:34px;line-height:1;color:var(--indigo);margin-right:6px;vertical-align:-3px}
+.mag th:nth-child(2),.mag th:nth-child(3){white-space:nowrap}
+.bonus{display:inline-block;background:var(--mari);border:2px solid var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;margin-left:4px;vertical-align:1px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn.s{background:#fff;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);font-size:13px}
 .btn[disabled]{opacity:.55;cursor:wait}
@@ -123,6 +127,7 @@ details li{margin:4px 0}
 const REPO0 = 'explorehirulkaraditya/PANACEA-';
 const BRANCH = 'main', FILE = 'scores.json';
 const SCALE = [['Hard', 10, 6], ['Moderate', 5, 3], ['Easy', 3, 2]];
+const MAG = [['Scientific article', 5, 15], ['Literary article', 4, 12], ['Drawing or painting', 3, 9], ['Poem', 3, 9], ['Photograph', 1, 5], ['Parent section', '+1', 3, true]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const int = v => Math.max(0, Math.round(+v || 0));
@@ -212,10 +217,11 @@ function render() {
   <section class="board"><div class="wrap">${s.length ? `<ol>${rows}</ol>` : '<p class="empty">No batches yet.</p>'}</div></section>
   <section class="info"><div class="wrap">
     <div class="card hot"><h2>Latest updates</h2><div class="in">${log}</div></div>
-    <div class="card"><h2>How points work</h2><div class="in">
-      <table><thead><tr><th>Event tier</th><th>1st</th><th>2nd</th></tr></thead>
-      <tbody>${SCALE.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
-      <p class="note"><b>Note:</b> Only 1st and 2nd place score. Fun games carry no points. Tied batches share a rank; the tie-break rule will be announced.</p>
+    <div class="card"><h2>Pharmagazine points</h2><div class="in">
+      <p class="big"><b>50</b> point head start for your batch, before the first whistle.</p>
+      <table class="mag"><thead><tr><th>What you send</th><th>Per student</th><th>Batch max</th></tr></thead>
+      <tbody>${MAG.map(r => `<tr><td>${r[0]}${r[3] ? ' <span class="bonus">Bonus</span>' : ''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      <p class="note">One entry per category counts. Every batchmate who joins adds points.</p>
     </div></div>
   </div></section>
   <footer><div class="wrap">
