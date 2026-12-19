@@ -248,11 +248,11 @@ footer .ct{margin:6px 14px 8px 8px}
 @media(min-width:900px){footer .wrap{align-items:flex-start}}
 .cts{gap:22px}
 .ct{perspective:820px;list-style:none;margin:0 16px 14px 10px}
-.ctt{transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .2s ease-out;transform-style:preserve-3d}
-.cti{position:relative;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(4deg);animation:ctSway 5.4s ease-in-out calc(var(--n) * -2.7s) infinite alternate}
-.cl{position:absolute;inset:0;background:var(--ink);transform:translateZ(calc(var(--k, 1) * -2.3px))}
+.ctt{transform:none}
+.cti{position:relative}
+.cl{display:none;position:absolute;inset:0;background:var(--ink);transform:translateZ(calc(var(--k, 1) * -2.3px))}
 .cl:nth-child(odd){background:#2b2b2b}
-.cf2{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px;background:var(--paper);border:2.5px solid var(--ink);transform-style:preserve-3d;box-shadow:inset 0 -10px 16px rgba(23,23,23,.08)}
+.cf2{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px;background:var(--paper);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink),inset 0 -10px 16px rgba(23,23,23,.08)}
 .cf2>*{position:relative;z-index:1}
 .cf2::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 40%);pointer-events:none}
 
@@ -505,22 +505,6 @@ document.addEventListener('click', e => { const c = e.target.closest && e.target
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('coin')) { e.preventDefault(); spinCoin(e.target); }
 });
-
-/* ---------- contact card tilt ---------- */
-(() => {
-  const ct = e => e.target.closest && e.target.closest('.ct');
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || calm()) return;
-    const c = ct(e); if (!c) return;
-    const r = c.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-    const t = c.querySelector('.ctt');
-    t.style.setProperty('--ry', Math.max(-1, Math.min(1, dx)) * 16 + 'deg'); t.style.setProperty('--rx', Math.max(-1, Math.min(1, dy)) * -11 + 'deg');
-  }, {passive: true});
-  document.addEventListener('pointerout', e => {
-    const c = ct(e); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
-    const t = c.querySelector('.ctt'); t.style.setProperty('--ry', '0deg'); t.style.setProperty('--rx', '0deg');
-  }, {passive: true});
-})();
 
 /* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
 const seen = new Set(), shown = {};
