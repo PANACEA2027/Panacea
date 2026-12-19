@@ -1,11 +1,11 @@
 {
-  "updated": "18 Dec 2026",
+  "updated": "19 Dec 2026",
   "batches": [
     {"name":"B.Pharm 2nd year","pts":31},
-    {"name":"PhD","pts":14},
+    {"name":"PhD","pts":23},
     {"name":"M.Pharm 1 st year","pts":16},
     {"name":"B.Pharm 1st year","pts":50},
-    {"name":"B.Pharm 3rd year","pts":12},
+    {"name":"B.Pharm 3rd year","pts":13},
     {"name":"B.Pharm 4th year","pts":0},
     {"name":"M.Pharm 2nd  year","pts":9}
   ],
