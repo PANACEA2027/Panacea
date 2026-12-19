@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch of the Year · PANACEA 2027</title>
+<meta name="description" content="Live points table for PANACEA 2027. See which batch is leading.">
+<meta name="theme-color" content="#3424B8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PANACEA 2027 · URJASVA">
+<meta property="og:title" content="Batch of the Year · PANACEA 2027">
+<meta property="og:description" content="Live points table. See which batch is leading.">
+<meta property="og:url" content="https://panacea2027.github.io/Panacea/">
+<meta property="og:image" content="https://panacea2027.github.io/Panacea/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Batch of the Year, PANACEA 2027 live points table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Batch of the Year · PANACEA 2027">
+<meta name="twitter:description" content="Live points table. See which batch is leading.">
+<meta name="twitter:image" content="https://panacea2027.github.io/Panacea/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;600;700;800&family=Kalam:wght@700&display=swap">
+<style>
+:root{--paper:#FFF4E3;--ink:#171717;--indigo:#3424B8;--mari:#FFC629;--verm:#EF4338;--blue:#B9D9E8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+h1,h2,.name,.pts,.badge,.lead b{font-family:"Archivo Black","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;font-weight:400}
+button{font:800 14px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.btn{background:var(--mari);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 20px;min-height:44px;border-radius:999px}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--indigo);color:var(--paper);padding:30px 0 100px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.banner{display:inline-block;background:var(--mari);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;margin:0 0 20px}
+h1{font-size:clamp(46px,11vw,96px);line-height:.95;margin:0;text-shadow:6px 6px 0 var(--verm)}
+.hand{font-family:Kalam,cursive;font-weight:700;color:var(--mari);font-size:clamp(24px,5vw,34px);text-transform:uppercase;display:inline-block;transform:rotate(-4deg);margin:16px 0 2px}
+.sub{max-width:32em;margin:4px 0 0;font-size:15px;opacity:.92}
+.lead{width:clamp(140px,26vw,200px);aspect-ratio:1;border-radius:50%;background:var(--mari);color:var(--ink);border:6px solid var(--paper);box-shadow:8px 8px 0 var(--ink);display:grid;place-content:center;text-align:center;padding:14px;transform:rotate(5deg)}
+.lead small{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.lead b{font-size:clamp(17px,3.4vw,24px);line-height:1.02;margin:4px 0;overflow-wrap:anywhere}
+.lead span{font-weight:800;font-size:14px}
+@media(max-width:600px){.hero{padding-top:22px}.hero .wrap{grid-template-columns:1fr}.lead{justify-self:end;margin-top:-6px;width:150px}}
+
+.board{margin-top:-70px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 18px}
+.row.first{background:var(--mari)}
+.badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.first .badge{background:var(--indigo);color:var(--paper)}
+.second .badge{background:var(--verm);color:#fff}
+.third .badge{background:var(--blue)}
+.name{font-size:clamp(19px,4.6vw,27px);line-height:1.05;margin:0;overflow-wrap:anywhere}
+.track{height:12px;border:2px solid var(--ink);background:var(--paper);margin:9px 0 5px}
+.track i{display:block;height:100%;background:var(--indigo);transition:width .6s ease}
+.first .track{background:#fff}
+.gap{font-size:13px;font-weight:700;margin:0}
+.pts{font-size:clamp(32px,7.5vw,48px);line-height:.95;text-align:right}
+.pts span{display:block;font:800 11px Inter,sans-serif;letter-spacing:.1em;margin-top:4px}
+.empty{background:#fff;border:3px solid var(--ink);padding:24px;font-weight:700}
+@media(max-width:420px){.row{gap:10px;padding:12px 14px}.badge{width:42px;height:42px;font-size:20px}}
+
+.info{padding:44px 0 10px}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;align-items:start}
+.card{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.card h2{margin:0;background:var(--indigo);color:var(--paper);font-size:20px;padding:12px 16px;border-bottom:3px solid var(--ink)}
+.card.hot h2{background:var(--verm)}
+.card .in{padding:14px 16px}
+.log{list-style:none;margin:0;padding:0}
+.log li{padding:9px 0;border-bottom:1.5px dashed #c9c0b2;font-weight:600;font-size:15px}
+.log li:last-child{border:0}
+.log time{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5a5a5a}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1.5px dashed #c9c0b2}
+th{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+td:not(:first-child),th:not(:first-child){text-align:right;font-weight:800}
+.note{background:var(--blue);border:2px solid var(--ink);padding:10px 12px;font-size:14px;margin:14px 0 0}
+
+footer{background:var(--indigo);color:var(--paper);margin-top:44px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+footer p{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--mari);border:2px solid var(--paper);display:inline-block}
+.info .solo{grid-template-columns:minmax(0,560px);justify-content:center}
+.big{margin:0 0 12px;font-weight:700;font-size:15px}
+.big b{font-family:'Archivo Black',Inter,sans-serif;font-weight:400;font-size:34px;line-height:1;color:var(--indigo);margin-right:6px;vertical-align:-3px}
+.mag th:nth-child(2),.mag th:nth-child(3){white-space:nowrap}
+.bonus{display:inline-block;background:var(--mari);border:2px solid var(--ink);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:1px 6px;margin-left:4px;vertical-align:1px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.s{background:#fff;padding:9px 14px;box-shadow:3px 3px 0 var(--ink);font-size:13px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.adm{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+.adm .wrap{padding-top:10px;padding-bottom:12px;display:grid;gap:10px}
+@media(max-width:700px){.adm{position:static}}
+.adm h2{font-size:17px;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.adm h2 small{font:600 13px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.adm .bt{display:flex;flex-wrap:wrap;gap:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{min-height:38px;min-width:46px;padding:0 10px;background:var(--paper);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-size:13px}
+.chip.pl{background:var(--mari)}
+.chip:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.log li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.log .x{flex:none;min-height:32px;min-width:32px;border:2px solid var(--ink);background:#fff;font-size:16px;padding:0}
+.pub{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--mari);border-top:3px solid var(--ink);padding:10px 0}
+.pub .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pub p{margin:0;font-weight:800;font-size:14px}
+.pub .acts{display:flex;gap:10px;flex-wrap:wrap}
+body.isadm{padding-bottom:84px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:#fff;border:3px solid var(--mari);padding:12px 16px;font-weight:700;font-size:14px;display:none;box-shadow:5px 5px 0 var(--ink)}
+#toast.bad{background:var(--verm);border-color:var(--ink)}
+dialog{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:92vh;background:var(--paper);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(23,23,23,.6)}
+.dh{background:var(--indigo);color:var(--paper);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh h2{margin:0;font-size:20px}
+.db{padding:16px 18px;overflow:auto;flex:1}
+.df{padding:14px 18px;border-top:3px solid var(--ink);background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+input,select{font:600 16px Inter,sans-serif;border:2px solid var(--ink);padding:8px 10px;min-height:44px;background:#fff;color:var(--ink);width:100%;border-radius:0;margin-bottom:12px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{margin:0;font-weight:700;font-size:14px;min-height:1.4em}
+.status.bad{color:#b3261e}
+.hint{font-size:13px;margin:0 0 12px}
+details{font-size:14px;margin:0 0 14px}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+details ol{margin:6px 0 0;padding-left:20px;display:block;list-style:decimal}
+details li{margin:4px 0}
+.danger{background:#fff;color:var(--verm);border-color:var(--verm);box-shadow:3px 3px 0 var(--verm)}
+.stamp{opacity:0}
+.stamp.in{opacity:1;animation:stampIn .6s cubic-bezier(.2,1.35,.4,1) var(--d,0s) backwards}
+.stamp.again{animation:none}
+@keyframes stampIn{0%{opacity:0;transform:translateY(26px) scale(.96) rotate(-1deg);box-shadow:0 0 0 var(--ink)}55%{opacity:1;transform:translateY(-5px) scale(1.012) rotate(.2deg);box-shadow:9px 9px 0 var(--ink)}100%{opacity:1;transform:none;box-shadow:7px 7px 0 var(--ink)}}
+.pts em{font-style:normal;font-variant-numeric:tabular-nums}
+.row,.card{transition:transform .18s ease,box-shadow .18s ease}
+body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+@media(hover:hover){body:not(.isadm) .row:hover,body:not(.isadm) .card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}}
+.btn,.chip{transition:transform .1s ease,box-shadow .1s ease}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn.s:hover{box-shadow:5px 5px 0 var(--ink)}.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}}
+.btn:active,.btn.s:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.btn[disabled]:hover,.btn[disabled]:active{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.seg{display:flex;justify-content:flex-end;margin:0 0 16px}
+.seg button{min-height:44px;padding:0 20px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:13px;transition:transform .1s ease,box-shadow .1s ease}
+.seg button+button{margin-left:-3px}
+.seg button:first-child{border-radius:999px 0 0 999px}
+.seg button:last-child{border-radius:0 999px 999px 0}
+.seg button[aria-pressed=true]{background:var(--mari)}
+.seg button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.podium{--bar:clamp(170px,38vw,270px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.6vw,20px);align-items:end;min-height:calc(var(--bar) * 1.2 + 120px);border-bottom:4px solid var(--ink);margin:0 0 28px;padding:0 8px 0 2px}
+.pc{display:flex;flex-direction:column;justify-content:flex-end}
+.pn{text-align:center;padding:0 2px 10px;opacity:0;transform:translateY(14px);transition:opacity .35s ease calc(var(--d,0s) + .5s),transform .5s cubic-bezier(.2,1.5,.4,1) calc(var(--d,0s) + .5s)}
+.pname{font-family:"Archivo Black",Inter,sans-serif;text-transform:uppercase;font-size:clamp(12px,3.7vw,20px);line-height:1.05;margin:0 0 5px;overflow-wrap:anywhere}
+.ppts{font-family:"Archivo Black",Inter,sans-serif;font-size:clamp(28px,9vw,48px);line-height:.95;margin:0}
+.ppts em{font-style:normal;font-variant-numeric:tabular-nums}
+.ppts span{display:block;font:800 11px Inter,sans-serif;letter-spacing:.1em;margin-top:4px;text-transform:uppercase}
+.pb{height:0;overflow:hidden;border:3px solid var(--ink);border-bottom:0;box-shadow:7px 0 0 var(--ink);display:flex;justify-content:center;align-items:flex-start;transition:height .95s cubic-bezier(.2,1.5,.35,1) var(--d,0s)}
+.pb span{font-family:"Archivo Black",Inter,sans-serif;font-size:clamp(44px,14vw,92px);line-height:1;padding-top:8px}
+.r1 .pb{background:var(--mari)}
+.r2 .pb{background:var(--verm);color:#fff}
+.r3 .pb{background:var(--blue)}
+.podium.go .pb{height:calc(var(--bar) * var(--h))}
+.podium.go .pn{opacity:1;transform:none}
+.podium.still .pb,.podium.still .pn{transition:none}
+#fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+/* headline reveal */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
+.hero .wrap>div:first-child{min-width:0}
+.show{--fs:clamp(46px,11vw,96px);position:relative;container-type:inline-size;width:100%;height:calc(var(--fs) * 1.95 + 14px);cursor:pointer}
+.sl{position:absolute;inset:0}
+.ln{overflow:hidden;padding:4px 14px 12px 0;margin:-4px -14px -12px 0}
+.ln span{display:block;font-family:"Archivo Black","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;white-space:nowrap;
+  font-size:min(var(--fs),calc(100cqw / (var(--n) * .86)));color:var(--paper);text-shadow:.06em .06em 0 var(--verm);
+  transform:translateY(125%);transition:transform .8s cubic-bezier(.2,.9,.25,1)}
+.sl.on .ln span{transform:none;transition-delay:var(--d)}
+.sl.rs .ln span{transition:none}
+.swipe{position:absolute;inset:-6px -12px -2px -12px;background:var(--mari);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:scaleX(0);z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="root"></main>
+<div id="toast" role="status"></div>
+<script>
+{
+const REPO0 = 'explorehirulkaraditya/PANACEA-';
+const BRANCH = 'main', FILE = 'scores.json';
+const SCALE = [['Hard', 10, 6], ['Moderate', 5, 3], ['Easy', 3, 2]];
+const MAG = [['Scientific article', 5, 15], ['Literary article', 4, 12], ['Drawing or painting', 3, 9], ['Poem', 3, 9], ['Photograph', 1, 5], ['Parent section', '+1', 3, true]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const int = v => Math.max(0, Math.round(+v || 0));
+const LS = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const guessRepo = () => {
+  const h = location.hostname, p = location.pathname.split('/').filter(Boolean)[0];
+  return h.endsWith('.github.io') && p ? h.split('.')[0] + '/' + decodeURIComponent(p) : REPO0;
+};
+const cfg = () => ({token: LS.get('pn_token'), repo: LS.get('pn_repo') || guessRepo()});
+const today = () => new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'});
+const todayShort = () => new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata'});
+const norm = j => ({
+  updated: String(j.updated || ''),
+  batches: (j.batches || []).map(b => ({name: String(b.name), pts: int(b.pts)})),
+  log: (j.log || []).slice(0, 30).map(l => ({d: String(l.d || ''), note: String(l.note || '')}))
+});
+const isAdmin = () => location.hash === '#admin';
+
+let view = LS.get('pn_view') === 'pod' ? 'pod' : 'list', podPlay = true;
+let rendered = false, D = norm({}), W = null, authed = false, sha = null, dirty = false, undo = [], lastMsg = '', loadErr = '', busy = false;
+
+function ranked(list) {
+  const s = list.map((b, i) => ({...b, i})).sort((a, b) => b.pts - a.pts || a.i - b.i);
+  let r = 0;
+  s.forEach((b, k) => { if (k === 0 || b.pts !== s[k - 1].pts) r = k + 1; b.rank = r; });
+  s.forEach(b => { b.tie = s.filter(x => x.pts === b.pts).length > 1; });
+  return s;
+}
+
+function render() {
+  const adm = isAdmin() && authed;
+  const data = adm && W ? W : D;
+  document.body.classList.toggle('isadm', adm);
+  const s = ranked(data.batches);
+  const max = s.length ? s[0].pts : 0;
+  const tops = s.filter(b => b.rank === 1);
+  const cls = ['', 'first', 'second', 'third'];
+  const lead = !s.length ? '<small>No scores yet</small>'
+    : tops.length > 1 ? `<small>Tied at the top</small><b>${tops.length} batches</b><span>${max} pts each</span>`
+    : `<small>Leading</small><b>${esc(s[0].name)}</b><span>${s[0].pts} pts</span>`;
+  const rows = s.map(b => {
+    const w = max > 0 ? Math.max(2, b.pts / max * 100) : 0;
+    const gap = b.rank === 1 ? (b.tie ? 'Joint leader' : (s[1] ? `Ahead by ${b.pts - s[1].pts}` : 'Leader'))
+      : `${max - b.pts} behind the leader${b.tie ? ' · tied' : ''}`;
+    const ctl = adm ? `<div class="ctl">
+      <button class="chip" type="button" data-a="pts" data-i="${b.i}" data-v="-1" aria-label="Minus 1 for ${esc(b.name)}">−1</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="1" aria-label="Plus 1 for ${esc(b.name)}">+1</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="5" aria-label="Plus 5 for ${esc(b.name)}">+5</button>
+      <button class="chip pl" type="button" data-a="pts" data-i="${b.i}" data-v="10" aria-label="Plus 10 for ${esc(b.name)}">+10</button>
+      <button class="chip" type="button" data-a="edit" data-i="${b.i}" aria-label="Edit ${esc(b.name)}">Edit</button></div>` : '';
+    return `<li class="row stamp ${cls[b.rank] || ''}" data-k="r:${esc(b.name)}" data-n="${b.pts}" data-w="${w}">
+      <span class="badge" aria-label="Rank ${b.rank}">${b.rank}</span>
+      <div><p class="name">${esc(b.name)}</p><div class="track" aria-hidden="true"><i style="width:${w}%"></i></div><p class="gap">${gap}</p>${ctl}</div>
+      <strong class="pts"><em class="num">${b.pts}</em><span>points</span></strong>
+    </li>`;
+  });
+  const showPod = !adm && view === 'pod' && s.length > 0;
+  const HT = {1: 1, 2: .74, 3: .56}, DL = {1: .7, 2: .35, 3: 0};
+  const podHTML = showPod ? `<div class="podium" aria-label="Top three batches">${[1, 0, 2].filter(i => s[i]).map(i => {
+    const b = s[i], r = Math.min(b.rank, 3);
+    return `<div class="pc r${r}" data-n="${b.pts}" style="--h:${HT[r]};--d:${DL[r]}s"><div class="pn"><p class="pname">${esc(b.name)}</p><p class="ppts"><em class="pnum">${b.pts}</em><span>points</span></p></div><div class="pb"><span>${b.rank}</span></div></div>`;
+  }).join('')}</div>` : '';
+  const seg = !adm && s.length > 1 ? `<div class="seg" role="group" aria-label="Choose view"><button type="button" data-view="list" aria-pressed="${view === 'list'}">List</button><button type="button" data-view="pod" aria-pressed="${view === 'pod'}">Podium</button></div>` : '';
+  const L = data.log.slice(0, adm ? 30 : 6);
+  const log = L.length ? `<ul class="log">${L.map((l, i) => `<li><span>${l.d ? `<time>${esc(l.d)}</time>` : ''}${esc(l.note)}</span>${adm ? `<button class="x" type="button" data-a="dlog" data-i="${i}" aria-label="Remove this update">×</button>` : ''}</li>`).join('')}</ul>`
+    : '<p style="margin:0;font-weight:600">Results will show here as events finish.</p>';
+  const c = cfg();
+  const bar = adm ? `<div class="adm"><div class="wrap">
+      <h2>Admin panel <small>${loadErr ? esc(loadErr) : c.token ? 'Connected to ' + esc(c.repo) : 'Not connected. Open Settings and paste your GitHub token.'}</small></h2>
+      <div class="bt">
+        <button class="btn" type="button" data-a="result">+ Add result</button>
+        <button class="btn s" type="button" data-a="addb">Add batch</button>
+        <button class="btn s" type="button" data-a="reset">Reset scores</button>
+        <button class="btn s" type="button" data-a="settings">Settings</button>
+        <button class="btn s" type="button" data-a="aud">View as audience</button>
+      </div></div></div>` : '';
+  const pub = adm && dirty ? `<div class="pub"><div class="wrap">
+      <p>Not published yet${lastMsg ? ' · ' + esc(lastMsg) : ''}</p>
+      <div class="acts"><button class="btn s" type="button" data-a="undo">Undo</button><button class="btn s" type="button" data-a="discard">Discard all</button><button class="btn" type="button" data-a="publish" id="pubbtn" ${busy ? 'disabled' : ''}>${busy ? 'Publishing…' : 'Publish'}</button></div>
+    </div></div>` : '';
+  $('#root').innerHTML = `${bar}
+  <header class="hero"><div class="wrap">
+    <div>
+      <p class="banner">PANACEA 2027 · URJASVA</p>
+      <h1 class="sr">Batch of the year</h1>${title()}
+      <p class="hand">Live standings</p>
+    </div>
+    <div class="lead">${lead}</div>
+  </div></header>
+  <section class="board"><div class="wrap">${seg}${s.length ? (showPod ? podHTML + (s.length > 3 ? `<ol>${rows.slice(3).join('')}</ol>` : '') : `<ol>${rows.join('')}</ol>`) : '<p class="empty">No batches yet.</p>'}</div></section>
+  <section class="info"><div class="wrap${adm ? '' : ' solo'}">
+    ${adm ? `<div class="card hot stamp" data-k="card:hist"><h2>Update history</h2><div class="in"><p class="hint">Only you see this list. Visitors do not.</p>${log}</div></div>` : ''}
+    <div class="card stamp" data-k="card:mag"><h2>Pharmagazine points</h2><div class="in">
+      <p class="big"><b>50</b> point head start for your batch, before the first whistle.</p>
+      <table class="mag"><thead><tr><th>What you send</th><th>Per student</th><th>Batch max</th></tr></thead>
+      <tbody>${MAG.map(r => `<tr><td>${r[0]}${r[3] ? ' <span class="bonus">Bonus</span>' : ''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+      <p class="note">One entry per category counts. Every batchmate who joins adds points.</p>
+    </div></div>
+  </div></section>
+  <footer><div class="wrap">
+    <p class="live"><i></i>PANACEA 2027 · Live scores · updated ${esc(data.updated)}</p>
+  </div></footer>${pub}`;
+  motion();
+  podium();
+}
+
+/* ---------- headline reveal ---------- */
+let titleShown = false, titleBusy = false;
+function title() {
+  const pre = titleShown; titleShown = true;
+  if (!pre) setTimeout(playTitle, 160);
+  return '<div class="show" aria-hidden="true"><i class="swipe"></i><div class="sl' + (pre ? ' on' : '') + '">' +
+    '<div class="ln" style="--d:0s"><span style="--n:8">Batch of</span></div>' +
+    '<div class="ln" style="--d:.12s"><span style="--n:9">the year.</span></div></div></div>';
+}
+function playTitle() {
+  const root = document.querySelector('.show'), sl = root && root.querySelector('.sl');
+  if (!sl || titleBusy) return;
+  if (calm()) { sl.classList.add('on'); return; }
+  titleBusy = true;
+  const rise = () => {
+    sl.classList.add('rs'); sl.classList.remove('on'); void root.offsetWidth; sl.classList.remove('rs'); sl.classList.add('on');
+  };
+  root.querySelector('.swipe').animate([
+    {transform: 'scaleX(0)', transformOrigin: '0 50%'},
+    {transform: 'scaleX(1)', transformOrigin: '0 50%', offset: .45},
+    {transform: 'scaleX(1)', transformOrigin: '100% 50%', offset: .5},
+    {transform: 'scaleX(0)', transformOrigin: '100% 50%'}
+  ], {duration: 860, easing: 'cubic-bezier(.65,0,.35,1)'});
+  setTimeout(rise, 400);
+  setTimeout(() => { titleBusy = false; }, 900);
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.show')) playTitle(); });
+
+/* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
+const seen = new Set(), shown = {};
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tween(el, a, b, ms, delay) {
+  el.textContent = a;
+  if (a === b) return;
+  const t0 = performance.now() + delay;
+  const step = now => {
+    const p = Math.min(1, Math.max(0, (now - t0) / ms));
+    el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function parts(el) { return {num: el.querySelector('.num'), bar: el.querySelector('.track i')}; }
+function settle(el) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  num.textContent = el.dataset.n; bar.style.transition = 'none'; bar.style.width = el.dataset.w + '%';
+  shown[el.dataset.k] = {n: +el.dataset.n, w: +el.dataset.w};
+}
+function hold(el) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  const p = shown[el.dataset.k] || {n: 0, w: 0};
+  num.textContent = p.n; bar.style.transition = 'none'; bar.style.width = p.w + '%';
+}
+function fill(el, fast, delay) {
+  const {num, bar} = parts(el);
+  if (!num) return;
+  const k = el.dataset.k, n = +el.dataset.n, w = +el.dataset.w, p = shown[k] || {n: 0, w: 0}, ms = fast ? 450 : 1100;
+  shown[k] = {n, w};
+  bar.style.transition = 'none'; bar.style.width = p.w + '%'; void bar.offsetWidth;
+  bar.style.transition = `width ${ms}ms cubic-bezier(.2,.8,.2,1) ${delay}ms`; bar.style.width = w + '%';
+  tween(num, p.n, n, ms, delay);
+}
+function podium() {
+  const el = document.querySelector('.podium');
+  if (!el) return;
+  if (calm() || !podPlay) { el.classList.add('go', 'still'); return; }
+  podPlay = false;
+  el.querySelectorAll('.pc').forEach(c => tween(c.querySelector('.pnum'), 0, +c.dataset.n, 900, parseFloat(c.style.getPropertyValue('--d')) * 1000 + 550));
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-view]');
+  if (!t || t.dataset.view === view) return;
+  view = t.dataset.view; LS.set('pn_view', view); podPlay = view === 'pod'; render();
+});
+/* ---------- realistic effects: ray-shaded 3D pills, lit paper and foil confetti, sparkler trail ---------- */
+const cv = document.createElement('canvas');
+cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+const cx = cv.getContext('2d');
+let VW = 0, VH = 0, ps = [], running = false, tPrev = 0;
+function fit() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  VW = innerWidth; VH = innerHeight; cv.width = Math.round(VW * d); cv.height = Math.round(VH * d);
+  cx.setTransform(d, 0, 0, d, 0, 0);
+}
+fit(); addEventListener('resize', fit);
+const fxOff = () => calm() || document.body.classList.contains('isadm');
+const rnd = (a, b) => a + Math.random() * (b - a);
+const TAU = Math.PI * 2;
+
+/* ---- 3D pills, shaded per pixel once and cached as sprites (24 spins x 9 tilts each) ---- */
+const NT = 24, NP = 9, SZ = 72, UN = 11, CX0 = SZ / 2 - 2, CY0 = SZ / 2 - 3;
+const LL = Math.hypot(-.45, -.7, .6), LDx = -.45 / LL, LDy = -.7 / LL, LDz = .6 / LL;
+const HL = Math.hypot(LDx, LDy, LDz + 1), HX = LDx / HL, HY = LDy / HL, HZ = (LDz + 1) / HL;
+const TYPES = [
+  {k: 'cap', L: 1.25, a: [226, 50, 38], b: [250, 244, 230], gloss: 1, shin: 120, spec: .95},
+  {k: 'cap', L: 1.25, a: [60, 44, 190], b: [255, 198, 41], gloss: 1, shin: 120, spec: .95},
+  {k: 'tab', ax: [1.5, 1.5, .62], c: [247, 244, 236], gloss: .22, shin: 24, spec: .25},
+  {k: 'gel', ax: [1.8, 1, 1], c: [246, 160, 32], gloss: 1, shin: 150, spec: 1},
+  {k: 'cpl', L: .95, c: [150, 192, 224], gloss: .65, shin: 80, spec: .65}
+];
+const sprites = TYPES.map(() => ({cv: null, done: false}));
+let gx, gy, gz, gnx, gny, gnz;
+let EX0, EX1, EX2, EY0, EY1, EY2, EZ0, EZ1, EZ2;
+function hit(T, ox, oy, oz, dx, dy, dz) {
+  if (T.k === 'tab' || T.k === 'gel') {
+    const A = T.ax[0], B = T.ax[1], C = T.ax[2];
+    const px = ox / A, py = oy / B, pz = oz / C, qx = dx / A, qy = dy / B, qz = dz / C;
+    const a = qx * qx + qy * qy + qz * qz, b = px * qx + py * qy + pz * qz, c = px * px + py * py + pz * pz - 1;
+    const D = b * b - a * c;
+    if (D < 0) return false;
+    const t = (-b - Math.sqrt(D)) / a;
+    gx = ox + t * dx; gy = oy + t * dy; gz = oz + t * dz;
+    const nx = gx / (A * A), ny = gy / (B * B), nz = gz / (C * C), l = Math.hypot(nx, ny, nz);
+    gnx = nx / l; gny = ny / l; gnz = nz / l;
+    return true;
+  }
+  const L = T.L; let best = 1e9, ok = false;
+  const a = dy * dy + dz * dz;
+  if (a > 1e-9) {
+    const b = oy * dy + oz * dz, c = oy * oy + oz * oz - 1, D = b * b - a * c;
+    if (D >= 0) {
+      const t = (-b - Math.sqrt(D)) / a, x = ox + t * dx;
+      if (Math.abs(x) <= L) { best = t; ok = true; gnx = 0; gny = oy + t * dy; gnz = oz + t * dz; }
+    }
+  }
+  for (let s = -1; s <= 1; s += 2) {
+    const cxv = s * L, px = ox - cxv, b = px * dx + oy * dy + oz * dz, c = px * px + oy * oy + oz * oz - 1, D = b * b - c;
+    if (D < 0) continue;
+    const t = -b - Math.sqrt(D), x = ox + t * dx;
+    if ((s > 0 ? x >= L : x <= -L) && t < best) { best = t; ok = true; gnx = x - cxv; gny = oy + t * dy; gnz = oz + t * dz; }
+  }
+  if (!ok) return false;
+  gx = ox + best * dx;
+  return true;
+}
+const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+const out = [0, 0, 0];
+function shadePx(T) {
+  const nx = EX0 * gnx + EY0 * gny + EZ0 * gnz, ny = EX1 * gnx + EY1 * gny + EZ1 * gnz, nz = EX2 * gnx + EY2 * gny + EZ2 * gnz;
+  const base = T.k === 'cap' ? (gx < 0 ? T.a : T.b) : T.c;
+  let r = base[0], g = base[1], b = base[2], ao = 1, spec = T.spec, gloss = T.gloss;
+  if (T.k === 'cap') {
+    const ax = Math.abs(gx);
+    if (ax < .05) { ao = .38; spec *= .3; } else if (gx > 0 && gx < .24) ao = .84 + (gx - .05) * .8;
+  }
+  if (T.k === 'tab') {
+    if (Math.abs(gy) < .06 && Math.abs(gz) > .12) { ao = .55; spec = 0; }
+    ao *= .965 + hash(gx, gy, gz) * .07;
+  }
+  const ndl = nx * LDx + ny * LDy + nz * LDz;
+  const wrap = Math.max(0, (ndl + .35) / 1.35);
+  const I = (.26 + .16 * (.5 - .5 * ny) + .78 * wrap) * ao;
+  r *= I; g *= I; b *= I;
+  const rim = Math.pow(1 - Math.max(nz, 0), 2);
+  if (T.k === 'gel') {
+    const back = Math.pow(Math.max(0, .5 - .5 * ndl), 2);
+    r += 70 * back + 30 * rim; g += 28 * back; b += 4 * back;
+    g *= 1 - .3 * rim; b *= 1 - .4 * rim;
+  } else if (T.k === 'cap') { r += base[0] * .2 * rim; g += base[1] * .2 * rim; b += base[2] * .2 * rim; }
+  const nh = nx * HX + ny * HY + nz * HZ;
+  let s = Math.pow(Math.max(nh, 0), T.shin) * spec * ao;
+  const rx = 2 * nz * nx, ry = 2 * nz * ny;
+  const win = (Math.exp(-((rx + .42) * (rx + .42) / .06 + (ry + .55) * (ry + .55) / .018)) * .9 + Math.exp(-((rx - .55) * (rx - .55) / .03 + (ry - .35) * (ry - .35) / .03)) * .2) * gloss * ao;
+  const fr = Math.pow(1 - Math.max(nz, 0), 3) * .4 * gloss;
+  const add = 255 * (s + win * .85 + fr * .45);
+  r += add; g += add; b += add;
+  out[0] = r > 255 ? 255 : r; out[1] = g > 255 ? 255 : g; out[2] = b > 255 ? 255 : b;
+}
+const tmp = document.createElement('canvas'); tmp.width = tmp.height = SZ;
+const tcx = tmp.getContext('2d'), img = tcx.createImageData(SZ, SZ);
+const SUB = [.25, .25, .75, .25, .25, .75, .75, .75];
+function genFrame(ti, fi) {
+  const T = TYPES[ti], it = (fi / NP) | 0, ip = fi % NP;
+  const th = it / NT * TAU, p = -Math.PI / 2 + ip / (NP - 1) * Math.PI;
+  const cp = Math.cos(p), sp = Math.sin(p), ct = Math.cos(th), st = Math.sin(th);
+  EX0 = cp * ct; EX1 = cp * st; EX2 = -sp; EY0 = -st; EY1 = ct; EY2 = 0; EZ0 = sp * ct; EZ1 = sp * st; EZ2 = cp;
+  const dx = sp, dy = 0, dz = -cp, data = img.data;
+  for (let py = 0; py < SZ; py++) for (let px = 0; px < SZ; px++) {
+    let cov = 0, done = false;
+    for (let s = 0; s < 8; s += 2) {
+      const wx = (px + SUB[s] - CX0) / UN, wy = (py + SUB[s + 1] - CY0) / UN;
+      const ox = wx * EX0 + wy * EX1 + 40 * EX2, oy = wx * EY0 + wy * EY1 + 40 * EY2, oz = wx * EZ0 + wy * EZ1 + 40 * EZ2;
+      if (hit(T, ox, oy, oz, dx, dy, dz)) { cov++; if (!done) { shadePx(T); done = true; } }
+    }
+    const i = (py * SZ + px) * 4;
+    if (cov) { data[i] = out[0]; data[i + 1] = out[1]; data[i + 2] = out[2]; data[i + 3] = cov * 63.75; } else { data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0; }
+  }
+  tcx.putImageData(img, 0, 0);
+  const S = sprites[ti];
+  if (!S.cv) { S.cv = document.createElement('canvas'); S.cv.width = SZ * NT; S.cv.height = SZ * NP; }
+  const a = S.cv.getContext('2d');
+  a.save(); a.shadowColor = 'rgba(23,18,40,.38)'; a.shadowBlur = 5; a.shadowOffsetX = 2; a.shadowOffsetY = 4;
+  a.drawImage(tmp, it * SZ, ip * SZ); a.restore();
+}
+let gi = 0, gf = 0;
+function gen() {
+  const t0 = performance.now();
+  while (gi < TYPES.length && performance.now() - t0 < 9) {
+    genFrame(gi, gf); gf++;
+    if (gf >= NT * NP) { sprites[gi].done = true; gi++; gf = 0; }
+  }
+  if (gi < TYPES.length) setTimeout(gen, 16); else document.documentElement.dataset.fx = 'ready';
+}
+if (!calm()) {
+  const go = () => setTimeout(gen, 500);
+  document.readyState === 'complete' ? go() : addEventListener('load', go);
+}
+
+/* ---- paper and foil confetti, lit by how each piece faces the light ---- */
+const PAPER = [[255, 198, 41], [239, 67, 56], [255, 244, 227], [185, 217, 232], [52, 36, 184], [255, 255, 255], [255, 150, 60]];
+const FOIL = [[236, 188, 52], [214, 218, 226], [226, 130, 96], [255, 214, 90]];
+const rgb = (c, s) => `rgb(${Math.min(255, c[0] * s) | 0},${Math.min(255, c[1] * s) | 0},${Math.min(255, c[2] * s) | 0})`;
+const glow = document.createElement('canvas'); glow.width = glow.height = 48;
+{
+  const g = glow.getContext('2d'), r = g.createRadialGradient(24, 24, 0, 24, 24, 24);
+  r.addColorStop(0, 'rgba(255,170,50,.75)'); r.addColorStop(.35, 'rgba(255,120,20,.32)'); r.addColorStop(1, 'rgba(255,90,10,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 48, 48);
+}
+function kick() {
+  if (running) return;
+  running = true; tPrev = performance.now(); requestAnimationFrame(frame);
+}
+function confetti(x, y, n) {
+  const small = VW < 600, m = small ? .9 : 1.1;
+  const ready = [];
+  sprites.forEach((s, i) => { if (s.done) ready.push(i); });
+  const np = small ? 7 : 11;
+  for (let i = 0; ready.length && i < np; i++) {
+    const a = -Math.PI / 2 + rnd(-.8, .8), v = rnd(900, 1750);
+    ps.push({k: 'p', t: ready[(Math.random() * ready.length) | 0], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 1500, drag: .9, rot: rnd(0, TAU), vr: rnd(-6, 6), pt: rnd(0, TAU), pv: rnd(-8, 8), sc: rnd(.82, 1.15) * (small ? .85 : 1), age: 0, life: rnd(2.6, 3.4)});
+  }
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + rnd(-.95, .95), v = rnd(700, 1750) * (Math.random() < .2 ? .55 : 1), r = Math.random();
+    const foil = r < .24, kind = r < .12 ? 'r' : r < .3 ? 'd' : 'c';
+    ps.push({
+      k: kind, foil, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: rnd(620, 820), drag: rnd(3.4, 5), rot: rnd(0, TAU), vr: rnd(-9, 9),
+      fp: rnd(0, TAU), fs: rnd(5, 12), sway: rnd(25, 85), ph: rnd(0, TAU),
+      w: (kind === 'r' ? rnd(5, 8) : rnd(6, 11)) * m, h: (kind === 'r' ? rnd(30, 52) : rnd(10, 17)) * m,
+      c: foil ? FOIL[(Math.random() * FOIL.length) | 0] : PAPER[(Math.random() * PAPER.length) | 0], age: 0, life: rnd(2.8, 4.4)
+    });
+  }
+  for (let i = 0; i < 18; i++) {
+    const a = rnd(0, TAU), v = rnd(140, 460);
+    ps.push({k: 's', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, g: 520, age: 0, life: rnd(.3, .65), w: rnd(1.4, 2.4)});
+  }
+  if (ps.length > 900) ps.splice(0, ps.length - 900);
+  kick();
+}
+function sparks(x0, y0, x1, y1) {
+  const dx = x1 - x0, dy = y1 - y0, d = Math.hypot(dx, dy);
+  if (d < 1.5) return;
+  const ux = dx / d, uy = dy / d, n = Math.min(5, Math.ceil(d / 9));
+  for (let i = 0; i < n; i++) {
+    const f = (i + 1) / n;
+    ps.push({k: 's', x: x0 + dx * f + rnd(-2, 2), y: y0 + dy * f + rnd(-2, 2), vx: -ux * rnd(30, 120) + rnd(-80, 80), vy: -uy * rnd(30, 120) + rnd(-100, 40), g: 560, age: 0, life: rnd(.45, .95), w: rnd(1.2, 2.2)});
+  }
+  if (ps.length > 900) ps.splice(0, ps.length - 900);
+  kick();
+}
+function drawPill(p) {
+  const S = sprites[p.t];
+  let q = ((p.pt % TAU) + TAU) % TAU, th = p.rot, pp;
+  if (q > Math.PI / 2 && q < 3 * Math.PI / 2) { pp = Math.PI - q; th += Math.PI; } else pp = q >= 3 * Math.PI / 2 ? q - TAU : q;
+  th = ((th % TAU) + TAU) % TAU;
+  const it = Math.round(th / TAU * NT) % NT, ip = Math.max(0, Math.min(NP - 1, Math.round((pp + Math.PI / 2) / Math.PI * (NP - 1))));
+  cx.drawImage(S.cv, it * SZ, ip * SZ, SZ, SZ, p.x - CX0 * p.sc, p.y - CY0 * p.sc, SZ * p.sc, SZ * p.sc);
+}
+function frame(now) {
+  const dt = Math.min(.034, (now - tPrev) / 1000 || .016);
+  tPrev = now;
+  cx.clearRect(0, 0, VW, VH);
+  if (fxOff()) ps = [];
+  cx.imageSmoothingQuality = 'high';
+  ps = ps.filter(p => {
+    p.age += dt;
+    if (p.age >= p.life || p.y > VH + 90) return false;
+    const left = p.life - p.age, fade = left < .5 ? left / .5 : 1;
+    if (p.k === 's') {
+      p.vy += p.g * dt; p.vx *= Math.exp(-1.2 * dt);
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const a = p.age / p.life, col = a < .22 ? '#FFF1A8' : a < .5 ? '#FFC629' : a < .78 ? '#FF7A1A' : '#E5392B';
+      const r = p.w * 5 * (1 - a * .5);
+      cx.globalAlpha = (1 - a) * .75; cx.drawImage(glow, p.x - r, p.y - r, r * 2, r * 2);
+      cx.lineCap = 'round';
+      cx.globalAlpha = 1 - a * a; cx.strokeStyle = col; cx.lineWidth = p.w * (1 - a * .5);
+      cx.beginPath(); cx.moveTo(p.x - p.vx * .045, p.y - p.vy * .045); cx.lineTo(p.x, p.y); cx.stroke();
+      if (a < .35) { cx.strokeStyle = '#FFFBE0'; cx.lineWidth = p.w * .45; cx.beginPath(); cx.moveTo(p.x - p.vx * .02, p.y - p.vy * .02); cx.lineTo(p.x, p.y); cx.stroke(); }
+      return true;
+    }
+    if (p.k === 'p') {
+      p.vy += p.g * dt; const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy *= k;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.pt += p.pv * dt; p.vr *= Math.exp(-.2 * dt);
+      cx.globalAlpha = fade; drawPill(p);
+      return true;
+    }
+    const k = Math.exp(-p.drag * dt);
+    p.vx *= k; p.vy = p.vy * k + p.g * dt;
+    p.x += (p.vx + Math.sin(p.ph + p.age * p.fs * .5) * p.sway) * dt; p.y += p.vy * dt;
+    p.rot += p.vr * dt; p.vr *= Math.exp(-.35 * dt); p.fp += p.fs * dt;
+    const f = Math.cos(p.fp), sn = Math.sin(p.fp), af = Math.abs(f);
+    cx.globalAlpha = fade;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot);
+    if (p.k === 'c') {
+      const hw = p.w / 2, hh = p.h / 2 * f, kk = .18 * sn;
+      cx.beginPath(); cx.moveTo(-hw * (1 - kk), -hh); cx.lineTo(hw * (1 - kk), -hh); cx.lineTo(hw * (1 + kk), hh); cx.lineTo(-hw * (1 + kk), hh); cx.closePath();
+      const sh = .5 + .5 * Math.pow(af, .6);
+      if (p.foil) {
+        const gp = .5 + .5 * Math.sin(p.fp * 1.7 + p.ph), g = cx.createLinearGradient(0, -hh, 0, hh), c = (v) => Math.max(0, Math.min(1, v));
+        g.addColorStop(0, rgb(p.c, .5 * sh)); g.addColorStop(c(gp - .22), rgb(p.c, 1.1 * sh)); g.addColorStop(c(gp), 'rgba(255,255,245,.95)'); g.addColorStop(c(gp + .22), rgb(p.c, 1.1 * sh)); g.addColorStop(1, rgb(p.c, .55 * sh));
+        cx.fillStyle = g;
+      } else cx.fillStyle = rgb(p.c, sh * (f > 0 ? 1 : .92));
+      cx.fill(); cx.lineWidth = .6; cx.strokeStyle = 'rgba(20,12,30,.16)'; cx.stroke();
+    } else if (p.k === 'd') {
+      const r = p.w * .38, ry = Math.max(.5, r * af);
+      const g = cx.createRadialGradient(-r * .3, -ry * .35, 0, 0, 0, r);
+      g.addColorStop(0, rgb(p.c, 1.35)); g.addColorStop(.55, rgb(p.c, .95 * (.55 + .45 * af))); g.addColorStop(1, rgb(p.c, .45));
+      cx.fillStyle = g; cx.beginPath(); cx.ellipse(0, 0, r, ry, 0, 0, TAU); cx.fill();
+    } else {
+      const N = 14, pts = [];
+      for (let i = 0; i <= N; i++) {
+        const tw = Math.cos(p.ph * 2 + p.age * p.fs * 1.4 + i * .55);
+        pts.push([Math.sin(p.ph + p.age * p.fs * .9 + i * .7) * p.w * 1.3, -p.h / 2 + i * p.h / N, p.w * .55 * Math.max(.12, Math.abs(tw)), Math.abs(tw)]);
+      }
+      cx.lineWidth = .5; cx.lineJoin = 'round';
+      for (let i = 0; i < N; i++) {
+        const A = pts[i], B = pts[i + 1], col = rgb(p.c, .5 + .5 * (A[3] + B[3]) / 2);
+        cx.fillStyle = col; cx.strokeStyle = col;
+        cx.beginPath(); cx.moveTo(A[0] - A[2], A[1]); cx.lineTo(A[0] + A[2], A[1]); cx.lineTo(B[0] + B[2], B[1]); cx.lineTo(B[0] - B[2], B[1]); cx.closePath(); cx.fill(); cx.stroke();
+      }
+    }
+    cx.restore();
+    return true;
+  });
+  cx.globalAlpha = 1;
+  if (ps.length) requestAnimationFrame(frame); else running = false;
+}
+let mp = null, tp = null;
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || fxOff()) return;
+  const now = performance.now();
+  if (mp && now - mp.t < 120) sparks(mp.x, mp.y, e.clientX, e.clientY);
+  mp = {x: e.clientX, y: e.clientY, t: now};
+}, {passive: true});
+document.documentElement.addEventListener('mouseleave', () => { mp = null; });
+addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0 || (e.target.closest && e.target.closest('.ctl2'))) return;
+  confetti(e.clientX, e.clientY, VW < 600 ? 55 : 75);
+}, {passive: true});
+addEventListener('touchstart', e => {
+  if (fxOff() || !e.touches.length || (e.target.closest && e.target.closest('.ctl2'))) return;
+  const f = e.touches[0];
+  tp = {sx: f.clientX, sy: f.clientY, x: f.clientX, y: f.clientY, t: Date.now(), moved: 0};
+}, {passive: true});
+addEventListener('touchmove', e => {
+  if (!tp || fxOff() || !e.touches.length) return;
+  const f = e.touches[0];
+  sparks(tp.x, tp.y, f.clientX, f.clientY);
+  tp.x = f.clientX; tp.y = f.clientY;
+  tp.moved = Math.max(tp.moved, Math.hypot(f.clientX - tp.sx, f.clientY - tp.sy));
+}, {passive: true});
+addEventListener('touchend', () => {
+  if (tp && !fxOff() && tp.moved < 10 && Date.now() - tp.t < 320) confetti(tp.x, tp.y, 50);
+  tp = null;
+}, {passive: true});
+addEventListener('touchcancel', () => { tp = null; }, {passive: true});
+
+let pend = [], tick = false;
+function check() {
+  tick = false;
+  const vh = innerHeight, live = !calm() && !document.body.classList.contains('isadm');
+  if (live) {
+    document.querySelectorAll('.stamp.in').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -60 || r.top > vh + 60) {
+        el.classList.remove('in', 'again'); shown[el.dataset.k] = {n: 0, w: 0}; hold(el); pend.push(el);
+      }
+    });
+    const pod = document.querySelector('.podium');
+    if (pod) {
+      const r = pod.getBoundingClientRect();
+      if (pod.classList.contains('go') && (r.bottom < -60 || r.top > vh + 60)) {
+        pod.classList.remove('go', 'still');
+        pod.querySelectorAll('.pnum').forEach(n => { n.textContent = 0; });
+      } else if (!pod.classList.contains('go') && r.top < vh * .85 && r.bottom > 0) {
+        pod.querySelectorAll('.pc').forEach(c => tween(c.querySelector('.pnum'), 0, +c.dataset.n, 900, parseFloat(c.style.getPropertyValue('--d')) * 1000 + 550));
+        pod.classList.add('go');
+      }
+    }
+  }
+  const now = pend.filter(el => { const r = el.getBoundingClientRect(); return r.top < vh * .94 && r.bottom > 0; });
+  if (!now.length) return;
+  pend = pend.filter(el => !now.includes(el));
+  let i = 0;
+  now.forEach(el => {
+    seen.add(el.dataset.k);
+    el.style.setProperty('--d', i * 110 + 'ms'); el.classList.add('in'); fill(el, false, i * 110 + 250); i++;
+  });
+}
+function want() { if (!tick) { tick = true; requestAnimationFrame(check); } }
+addEventListener('scroll', want, {passive: true});
+addEventListener('resize', want);
+function motion() {
+  pend = [];
+  const els = [...document.querySelectorAll('.stamp')];
+  try {
+    els.forEach(el => {
+      if (calm()) { el.classList.add('in', 'again'); settle(el); seen.add(el.dataset.k); }
+      else if (seen.has(el.dataset.k)) { el.classList.add('in', 'again'); fill(el, true, 0); }
+      else { hold(el); pend.push(el); }
+    });
+    if (pend.length) { want(); setTimeout(want, 400); }
+  } catch (e) {
+    els.forEach(el => { el.classList.add('in', 'again'); settle(el); });
+  }
+}
+
+function toast(t, bad) {
+  const e = $('#toast');
+  e.textContent = t; e.className = bad ? 'bad' : ''; e.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, bad ? 9000 : 5000);
+}
+
+/* ---------- loading ---------- */
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+const b64e = s => btoa(unescape(encodeURIComponent(s)));
+function api(method, body, q) {
+  const {token, repo} = cfg();
+  const h = {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token};
+  if (body) h['Content-Type'] = 'application/json';
+  return fetch(`https://api.github.com/repos/${repo}/contents/${FILE}` + (q || ''), {method, headers: h, body, cache: 'no-store'});
+}
+async function loadPublic() {
+  try {
+    const r = await fetch(FILE + '?t=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const nd = norm(await r.json());
+    if (rendered && JSON.stringify(nd) === JSON.stringify(D)) return;
+    D = nd; rendered = true;
+    render();
+  } catch (e) {
+    if (!D.batches.length) $('#root').innerHTML = '<p style="padding:24px;font-weight:700">Could not load scores. Check that scores.json is in the same folder as index.html.</p>';
+  }
+}
+async function loadAdmin() {
+  loadErr = ''; authed = false; W = null;
+  const {token, repo} = cfg();
+  if (!token) { await loadPublic(); signinDlg(''); return; }
+  const H = {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token};
+  try {
+    const rr = await fetch('https://api.github.com/repos/' + repo, {headers: H, cache: 'no-store'});
+    if (rr.status === 401) loadErr = 'GitHub rejected this token.';
+    else if (rr.status === 404) loadErr = 'Repository not found. Check the name and the token access.';
+    else if (!rr.ok) loadErr = 'GitHub answered with error ' + rr.status + '.';
+    else {
+      const info = await rr.json();
+      if (!info.permissions || !info.permissions.push) loadErr = 'This token cannot save to the repository. Give it Contents: Read and write.';
+      else {
+        const r = await api('GET', null, '?ref=' + BRANCH);
+        if (!r.ok) loadErr = 'Cannot read ' + FILE + ' (error ' + r.status + ').';
+        else {
+          const j = await r.json();
+          W = norm(JSON.parse(b64d(j.content)));
+          sha = j.sha; D = norm(W); dirty = false; undo = []; authed = true;
+          render();
+          return;
+        }
+      }
+    }
+  } catch (e) { loadErr = 'Could not reach GitHub. Check your internet connection.'; }
+  await loadPublic();
+  signinDlg(loadErr);
+}
+
+/* ---------- editing ---------- */
+function mutate(fn, msg) {
+  undo.push(JSON.stringify(W)); if (undo.length > 60) undo.shift();
+  fn(W); W.updated = today(); dirty = true; lastMsg = msg || ''; render();
+}
+function doUndo() {
+  if (!undo.length) return;
+  W = JSON.parse(undo.pop()); dirty = undo.length > 0; lastMsg = ''; render();
+}
+function serialize(w) {
+  const arr = (a, f) => a.length ? '[\n' + a.map(x => '    ' + f(x)).join(',\n') + '\n  ]' : '[]';
+  return '{\n  "updated": ' + JSON.stringify(w.updated) + ',\n  "batches": ' + arr(w.batches, b => JSON.stringify({name: b.name, pts: b.pts})) +
+    ',\n  "log": ' + arr(w.log, l => JSON.stringify({d: l.d, note: l.note})) + '\n}\n';
+}
+async function publish() {
+  const {token, repo} = cfg();
+  if (!token) { toast('Paste your GitHub token in Settings first.', true); settingsDlg(); return; }
+  busy = true; render();
+  try {
+    const g = await api('GET', null, '?ref=' + BRANCH);
+    if (g.status === 401) throw new Error('GitHub rejected the token. Make a new one in Settings.');
+    if (g.status === 404) throw new Error('Cannot find ' + FILE + ' in ' + repo + '. Check the repository name, and that the token can access it.');
+    if (!g.ok) throw new Error('GitHub answered with error ' + g.status + '.');
+    const cur = await g.json();
+    if (sha && cur.sha !== sha) throw new Error('scores.json was changed somewhere else since you opened this page. Reload, then redo your change.');
+    const p = await api('PUT', JSON.stringify({message: 'Update scores · ' + W.updated + (lastMsg ? ' · ' + lastMsg : ''), content: b64e(serialize(W)), sha: cur.sha, branch: BRANCH}));
+    if (p.status === 403 || p.status === 404) throw new Error('The token can read but not save. Give it Contents: Read and write.');
+    if (p.status === 409 || p.status === 422) throw new Error('GitHub says the file changed at the same moment. Reload, then redo your change.');
+    if (!p.ok) throw new Error('GitHub answered with error ' + p.status + '.');
+    const r = await p.json();
+    sha = r.content.sha; D = norm(W); dirty = false; undo = []; lastMsg = '';
+    busy = false; render();
+    toast('Published. The public page updates in about a minute.');
+  } catch (e) {
+    busy = false; render();
+    toast(String(e.message || e).startsWith('Failed') || e instanceof TypeError ? 'Could not reach GitHub. Check your internet connection.' : e.message, true);
+  }
+}
+
+/* ---------- dialogs ---------- */
+const dlg = document.createElement('dialog');
+document.body.appendChild(dlg);
+let okFn = null, extra = {};
+function openDlg(title, body, okLabel, fn, ex) {
+  okFn = fn; extra = ex || {};
+  dlg.innerHTML = `<div class="dh"><h2>${esc(title)}</h2><button class="btn s" type="button" data-d="x">Close</button></div>
+    <div class="db">${body}<p class="status" id="dst" role="status"></p></div>
+    ${okLabel ? `<div class="df"><div class="acts"><button class="btn s" type="button" data-d="x">Cancel</button><button class="btn" type="button" data-d="ok">${esc(okLabel)}</button></div></div>` : ''}`;
+  if (!dlg.open) dlg.showModal();
+}
+const dstat = (t, bad) => { const e = $('#dst'); if (e) { e.textContent = t; e.className = 'status' + (bad ? ' bad' : ''); } };
+dlg.addEventListener('click', e => {
+  const t = e.target.closest('[data-d]');
+  if (!t) return;
+  const k = t.dataset.d;
+  if (k === 'x') dlg.close(); else if (k === 'ok') okFn && okFn(); else extra[k] && extra[k]();
+});
+dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && okFn) { e.preventDefault(); okFn(); } });
+dlg.addEventListener('change', e => {
+  if (e.target.id === 'f-t') { const c = $('#cust'); if (c) c.style.display = e.target.value === 'c' ? 'grid' : 'none'; }
+});
+
+function resultDlg() {
+  const bs = W.batches;
+  if (!bs.length) return toast('Add a batch first.', true);
+  const opts = bs.map((b, i) => `<option value="${i}">${esc(b.name)}</option>`).join('');
+  openDlg('Add result', `
+    <p class="hint">Pick the winners and the event level. The points are added and a note is saved in your Update history (visitors don't see it).</p>
+    <p class="lbl"><label for="f-ev">Event</label></p><input id="f-ev" maxlength="60" placeholder="e.g. Cricket (Boys)">
+    <p class="lbl"><label for="f-t">Event level</label></p>
+    <select id="f-t">${SCALE.map((s, i) => `<option value="${i}">${s[0]} · ${s[1]} / ${s[2]} points</option>`).join('')}<option value="c">Custom points</option></select>
+    <div class="two" id="cust" style="display:none"><div><p class="lbl"><label for="c1">1st gets</label></p><input id="c1" type="number" inputmode="numeric" min="0" value="10"></div><div><p class="lbl"><label for="c2">2nd gets</label></p><input id="c2" type="number" inputmode="numeric" min="0" value="6"></div></div>
+    <p class="lbl"><label for="f-1">1st place</label></p><select id="f-1">${opts}</select>
+    <p class="lbl"><label for="f-2">2nd place</label></p><select id="f-2"><option value="-1">No 2nd place</option>${opts}</select>
+    <p class="lbl"><label for="f-d">Date shown</label></p><input id="f-d" maxlength="20" value="${esc(todayShort())}">`,
+    'Add points', () => {
+      const ev = $('#f-ev').value.trim(), t = $('#f-t').value, i1 = +$('#f-1').value, i2 = +$('#f-2').value, d = $('#f-d').value.trim();
+      const p1 = t === 'c' ? int($('#c1').value) : SCALE[+t][1], p2 = t === 'c' ? int($('#c2').value) : SCALE[+t][2];
+      if (!ev) return dstat('Type the event name.', true);
+      if (i2 >= 0 && i1 === i2) return dstat('1st and 2nd must be different batches.', true);
+      const n1 = W.batches[i1].name, n2 = i2 >= 0 ? W.batches[i2].name : '';
+      mutate(w => {
+        w.batches[i1].pts += p1; if (i2 >= 0) w.batches[i2].pts += p2;
+        w.log.unshift({d, note: `${ev}: ${n1} 1st (+${p1})` + (i2 >= 0 ? `, ${n2} 2nd (+${p2})` : '')});
+        w.log = w.log.slice(0, 30);
+      }, ev);
+      dlg.close();
+    });
+}
+function addDlg() {
+  openDlg('Add batch', `<p class="lbl"><label for="f-n">Batch name</label></p><input id="f-n" maxlength="40" placeholder="e.g. BPharma 5">
+    <p class="lbl"><label for="f-p">Starting points</label></p><input id="f-p" type="number" inputmode="numeric" min="0" value="0">`,
+    'Add batch', () => {
+      const n = $('#f-n').value.trim(), p = int($('#f-p').value);
+      if (!n) return dstat('Type the batch name.', true);
+      if (W.batches.some(b => b.name.toLowerCase() === n.toLowerCase())) return dstat('That batch is already on the table.', true);
+      mutate(w => w.batches.push({name: n, pts: p}), n + ' added'); dlg.close();
+    });
+}
+function editDlg(i) {
+  const b = W.batches[i];
+  openDlg('Edit batch', `<p class="lbl"><label for="f-n">Batch name</label></p><input id="f-n" maxlength="40" value="${esc(b.name)}">
+    <p class="lbl"><label for="f-p">Total points</label></p><input id="f-p" type="number" inputmode="numeric" min="0" value="${b.pts}">
+    <button class="btn s danger" type="button" data-d="del">Remove this batch</button>`,
+    'Save', () => {
+      const n = $('#f-n').value.trim(), p = int($('#f-p').value);
+      if (!n) return dstat('The name cannot be empty.', true);
+      mutate(w => { w.batches[i].name = n; w.batches[i].pts = p; }, n + ' edited'); dlg.close();
+    }, {del: () => {
+      if (!confirm('Remove ' + b.name + ' from the table?')) return;
+      mutate(w => w.batches.splice(i, 1), b.name + ' removed'); dlg.close();
+    }});
+}
+function settingsDlg() {
+  const c = cfg();
+  openDlg('Settings', `
+    <p class="hint">Scores are saved by committing <b>scores.json</b> to your GitHub repository. This needs a token, which stays in this browser only.</p>
+    <details><summary>How to make the token (once)</summary><ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Name: PANACEA scores. Expiration: 90 days.</li>
+      <li>Repository access: <b>Only select repositories</b>, then choose your PANACEA repository.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+      <li>Click Generate token, copy it, paste it below.</li></ol></details>
+    <p class="lbl"><label for="s-r">Repository (owner/name)</label></p><input id="s-r" value="${esc(c.repo)}" autocapitalize="off" autocomplete="off">
+    <p class="lbl"><label for="s-t">GitHub token</label></p><input id="s-t" type="password" autocomplete="off" placeholder="${c.token ? 'A token is saved. Paste a new one to replace it.' : 'github_pat_…'}">
+    <button class="btn s" type="button" data-d="test">Test connection</button> <button class="btn s danger" type="button" data-d="rm">Remove token</button>`,
+    'Save settings', () => { saveSet(); dlg.close(); reloadAdmin(); }, {
+      test: async () => {
+        saveSet(); dstat('Testing…');
+        if (!cfg().token) return dstat('Paste a token first.', true);
+        try {
+          const r = await api('GET', null, '?ref=' + BRANCH);
+          dstat(r.ok ? 'Connected. The token works.' : r.status === 401 ? 'GitHub rejected this token.' : r.status === 404 ? 'Repository or scores.json not found. Check the name and the token access.' : 'GitHub answered with error ' + r.status + '.', !r.ok);
+        } catch (e) { dstat('Could not reach GitHub.', true); }
+      },
+      rm: () => { LS.del('pn_token'); dirty = false; location.hash = ''; location.reload(); }
+    });
+}
+function signinDlg(msg) {
+  const c = cfg();
+  openDlg('Owner sign-in', `
+    <p class="hint">Only the organiser can edit scores. Paste your GitHub token to continue.</p>
+    <p class="lbl"><label for="s-r">Repository (owner/name)</label></p><input id="s-r" value="${esc(c.repo)}" autocapitalize="off" autocomplete="off">
+    <p class="lbl"><label for="s-t">GitHub token</label></p><input id="s-t" type="password" autocomplete="off" placeholder="github_pat_…">`,
+    'Sign in', () => { saveSet(); if (!cfg().token) return dstat('Paste your token first.', true); dlg.close(); loadAdmin(); });
+  if (msg) dstat(msg, true);
+}
+function saveSet() {
+  const r = $('#s-r').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), t = $('#s-t').value.trim();
+  if (/^[\w.-]+\/[\w.-]+$/.test(r)) LS.set('pn_repo', r);
+  if (t) LS.set('pn_token', t);
+}
+function reloadAdmin() {
+  if (dirty && !confirm('You have unpublished changes. Reload and lose them?')) { render(); return; }
+  loadAdmin();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if (!t || !isAdmin() || !authed || !W) return;
+  const a = t.dataset.a, i = +t.dataset.i;
+  if (a === 'pts') { const b = W.batches[i], v = +t.dataset.v; if (v < 0 && b.pts === 0) return; mutate(w => { w.batches[i].pts = Math.max(0, w.batches[i].pts + v); }, (v > 0 ? '+' : '−') + Math.abs(v) + ' ' + b.name); }
+  else if (a === 'edit') editDlg(i);
+  else if (a === 'result') resultDlg();
+  else if (a === 'addb') addDlg();
+  else if (a === 'reset') { if (confirm('Set every batch back to 0 points?')) mutate(w => w.batches.forEach(b => { b.pts = 0; }), 'All scores reset'); }
+  else if (a === 'settings') settingsDlg();
+  else if (a === 'undo') doUndo();
+  else if (a === 'discard') { if (confirm('Throw away all unpublished changes?')) loadAdmin(); }
+  else if (a === 'publish') publish();
+  else if (a === 'dlog') mutate(w => w.log.splice(i, 1), 'Update removed');
+  else if (a === 'aud') { if (dirty && !confirm('You have unpublished changes. Leave without publishing?')) return; dirty = false; location.hash = ''; location.reload(); }
+});
+addEventListener('hashchange', () => location.reload());
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+if (isAdmin()) loadAdmin(); else loadPublic();
+setInterval(() => { if (!authed && !dlg.open && !document.hidden) loadPublic(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!authed && !dlg.open && !document.hidden) loadPublic(); });
+}
+</script>
+</body>
+</html>
