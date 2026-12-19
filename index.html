@@ -185,9 +185,8 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .swipe{position:absolute;inset:-6px -12px -2px -12px;background:var(--mari);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:scaleX(0);z-index:5;pointer-events:none}
 
 /* instagram footer card */
-footer .wrap{row-gap:22px}
+footer .wrap{row-gap:26px}
 .ig{display:flex;align-items:center;gap:14px;flex:1 1 340px;max-width:480px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--verm);padding:12px 14px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-.igi{flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--mari);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .igt{min-width:0}
 .igt small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .igt b{display:block;font-family:"Archivo Black","Inter",sans-serif;font-weight:400;font-size:clamp(15px,4.4vw,23px);line-height:1.1;white-space:nowrap}
@@ -195,7 +194,23 @@ footer .wrap{row-gap:22px}
 @media(hover:hover){.ig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--verm)}.ig:hover .igb{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}}
 .ig:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--verm)}
 .ig:focus-visible{outline:3px solid var(--mari);outline-offset:4px}
-@media(max-width:420px){.igb{padding:8px 9px;font-size:11px;letter-spacing:.06em}.ig{gap:10px;padding:10px 11px}.igi{width:40px;height:40px}.igi svg{width:22px;height:22px}}
+@media(max-width:420px){.igb{padding:8px 9px;font-size:11px;letter-spacing:.06em}.ig{gap:10px;padding:10px 11px}}
+/* 3D instagram icon */
+.igw{--sz:84px;position:relative;flex:none;width:var(--sz);height:var(--sz);margin:4px 4px 8px 0}
+.igs{position:absolute;left:12%;right:12%;bottom:-9px;height:11px;background:rgba(23,23,23,.28);border-radius:50%;filter:blur(3px);animation:igSh 3.4s ease-in-out infinite}
+.ig3{position:absolute;inset:0;perspective:430px;animation:igFloat 3.4s ease-in-out infinite}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .18s ease-out}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);animation:igTurn 6.5s ease-in-out infinite}
+.sd,.face{position:absolute;inset:0;border-radius:27%}
+.sd{transform:translateZ(calc(var(--k) * var(--sz) * -.026))}
+.face{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 0 -8px 14px rgba(60,10,70,.28);display:grid;place-items:center;transform:translateZ(0)}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 52%);pointer-events:none}
+.face svg{width:58%;height:58%;filter:drop-shadow(0 1.5px 1.5px rgba(70,10,60,.45))}
+@keyframes igTurn{0%,100%{transform:rotateY(-30deg) rotateX(10deg)}50%{transform:rotateY(26deg) rotateX(-6deg)}}
+@keyframes igFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes igSh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.8);opacity:.6}}
+@media(hover:hover){.ig:hover .igw{--sz:92px;margin:0 0 4px -4px}}
+@media(max-width:420px){.igw{--sz:54px;margin-right:0}.igt small{white-space:nowrap;font-size:10px;letter-spacing:.08em}.igt b{font-size:clamp(13px,4.1vw,18px)}}
 </style>
 </head>
 <body>
@@ -312,7 +327,7 @@ function render() {
   </div></section>
   <footer><div class="wrap">
     <a class="ig" href="https://www.instagram.com/panacea.2027/" target="_blank" rel="noopener noreferrer" aria-label="Follow PANACEA 2027 on Instagram, opens in a new tab">
-      <span class="igi"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="#171717" stroke-width="2.4"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#171717" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="#171717"/></svg></span>
+      <span class="igw" aria-hidden="true"><span class="igs"></span><span class="ig3"><span class="tilt"><span class="cube"><span class="sd" style="--k:1;background:#C42A7C"></span><span class="sd" style="--k:2;background:#B9287B"></span><span class="sd" style="--k:3;background:#AD267B"></span><span class="sd" style="--k:4;background:#A1257B"></span><span class="sd" style="--k:5;background:#94247B"></span><span class="sd" style="--k:6;background:#87237B"></span><span class="sd" style="--k:7;background:#7A227B"></span><span class="sd" style="--k:8;background:#6D217B"></span><span class="sd" style="--k:9;background:#601F7A"></span><span class="sd" style="--k:10;background:#53207A"></span><span class="sd" style="--k:11;background:#46207A"></span><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.6"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.9" cy="7.1" r=".6" fill="#fff"/></svg></span></span></span></span></span>
       <span class="igt"><small>Follow the fest</small><b>@panacea.2027</b></span>
       <span class="igb">Follow</span>
     </a>
@@ -349,6 +364,22 @@ function playTitle() {
   setTimeout(() => { titleBusy = false; }, 900);
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.show')) playTitle(); });
+
+/* ---------- instagram icon tilt ---------- */
+(() => {
+  const tl = e => e.target.closest && e.target.closest('.ig');
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || calm()) return;
+    const a = tl(e); if (!a) return;
+    const r = a.querySelector('.igw').getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / 160, dy = (e.clientY - (r.top + r.height / 2)) / 90;
+    const t = a.querySelector('.tilt');
+    t.style.setProperty('--ry', Math.max(-1, Math.min(1, dx)) * 26 + 'deg'); t.style.setProperty('--rx', Math.max(-1, Math.min(1, dy)) * -20 + 'deg');
+  }, {passive: true});
+  document.addEventListener('pointerout', e => {
+    const a = tl(e); if (!a || (e.relatedTarget && a.contains(e.relatedTarget))) return;
+    const t = a.querySelector('.tilt'); t.style.setProperty('--ry', '0deg'); t.style.setProperty('--rx', '0deg');
+  }, {passive: true});
+})();
 
 /* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
 const seen = new Set(), shown = {};
