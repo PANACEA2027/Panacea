@@ -234,6 +234,31 @@ footer .wrap{row-gap:26px}
 @keyframes coinSh{0%,10%{transform:scaleX(1)}30%{transform:scaleX(.16)}50%,60%{transform:scaleX(1)}80%{transform:scaleX(.16)}100%{transform:scaleX(1)}}
 @keyframes coinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-width:600px){.coin{justify-self:end;margin:-2px 6px 30px 0;--cs:150px}}
+
+/* contact card */
+.cts{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.cts{gap:22px}
+.ct{perspective:820px;list-style:none;margin:0 16px 14px 10px}
+.ctt{transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .2s ease-out;transform-style:preserve-3d}
+.cti{position:relative;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(4deg);animation:ctSway 5.4s ease-in-out calc(var(--n) * -2.7s) infinite alternate}
+.cl{position:absolute;inset:0;background:var(--ink);transform:translateZ(calc(var(--k, 1) * -2.3px))}
+.cl:nth-child(odd){background:#2b2b2b}
+.cf2{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px;background:var(--paper);border:2.5px solid var(--ink);transform-style:preserve-3d;box-shadow:inset 0 -10px 16px rgba(23,23,23,.08)}
+.cf2::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 40%);pointer-events:none}
+.cf2 .av{transform:translateZ(30px)}
+.cf2 .ctn{transform:translateZ(12px)}
+.cf2 .cta{transform:translateZ(20px)}
+@keyframes ctSway{from{transform:rotateY(-16deg) rotateX(5deg)}to{transform:rotateY(13deg) rotateX(-4deg)}}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mari);border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:"Archivo Black","Inter",sans-serif;font-size:20px;text-transform:uppercase}
+.ctn{flex:1 1 130px;min-width:0}
+.ctn b{display:block;font-family:"Archivo Black","Inter",sans-serif;font-weight:400;font-size:18px;text-transform:uppercase;line-height:1.1}
+.ctn span{display:block;font-weight:800;font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin-top:3px}
+.cta{display:flex;gap:8px;flex-wrap:wrap}
+.ca{display:inline-block;background:var(--mari);color:var(--ink);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 12px;transition:transform .1s ease,box-shadow .1s ease}
+.ca.w{background:#fff}
+@media(hover:hover){.ca:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}}
+.ca:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.ca:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -244,6 +269,7 @@ footer .wrap{row-gap:26px}
 const REPO0 = 'explorehirulkaraditya/PANACEA-';
 const BRANCH = 'main', FILE = 'scores.json';
 const SCALE = [['Hard', 10, 6], ['Moderate', 5, 3], ['Easy', 3, 2]];
+const CONTACTS = [['Janhavi B', '87675 27560'], ['Praneet', '70589 75788']];
 const MAG = [['Scientific article', 5, 15], ['Literary article', 4, 12], ['Drawing or painting', 3, 9], ['Poem', 3, 9], ['Photograph', 1, 5], ['Parent section', '+1', 3, true]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -347,6 +373,10 @@ function render() {
       <tbody>${MAG.map(r => `<tr><td>${r[0]}${r[3] ? ' <span class="bonus">Bonus</span>' : ''}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
       <p class="note">One entry per category counts. Every batchmate who joins adds points.</p>
     </div></div>
+    <div class="card stamp" data-k="card:contact"><h2>Pharmagazine in charge</h2><div class="in">
+      <p class="hint">Questions about Pharmagazine? Reach out to the magazine in-charge.</p>
+      <ul class="cts">${CONTACTS.map((c, n) => `<li class="ct" style="--n:${n}"><div class="ctt"><div class="cti">${Array.from({length: 12}, (_, k) => `<i class="cl" style="--k:${k + 1}"></i>`).join('')}<div class="cf2"><span class="av" aria-hidden="true">${esc(c[0][0])}</span><div class="ctn"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div><div class="cta"><a class="ca" href="tel:+91${c[1].replace(/\D/g, '')}" aria-label="Call ${esc(c[0])}">Call</a><a class="ca w" href="https://wa.me/91${c[1].replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${esc(c[0])}, opens in a new tab">WhatsApp</a></div></div></div></div></li>`).join('')}</ul>
+    </div></div>
   </div></section>
   <footer><div class="wrap">
     <a class="ig" href="https://www.instagram.com/panacea.2027/" target="_blank" rel="noopener noreferrer" aria-label="Follow PANACEA 2027 on Instagram, opens in a new tab">
@@ -437,6 +467,22 @@ document.addEventListener('click', e => { const c = e.target.closest && e.target
 document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('coin')) { e.preventDefault(); spinCoin(e.target); }
 });
+
+/* ---------- contact card tilt ---------- */
+(() => {
+  const ct = e => e.target.closest && e.target.closest('.ct');
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || calm()) return;
+    const c = ct(e); if (!c) return;
+    const r = c.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const t = c.querySelector('.ctt');
+    t.style.setProperty('--ry', Math.max(-1, Math.min(1, dx)) * 16 + 'deg'); t.style.setProperty('--rx', Math.max(-1, Math.min(1, dy)) * -11 + 'deg');
+  }, {passive: true});
+  document.addEventListener('pointerout', e => {
+    const c = ct(e); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    const t = c.querySelector('.ctt'); t.style.setProperty('--ry', '0deg'); t.style.setProperty('--rx', '0deg');
+  }, {passive: true});
+})();
 
 /* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
 const seen = new Set(), shown = {};
@@ -758,11 +804,11 @@ addEventListener('pointermove', e => {
 }, {passive: true});
 document.documentElement.addEventListener('mouseleave', () => { mp = null; });
 addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0 || (e.target.closest && e.target.closest('.ig'))) return;
+  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0 || (e.target.closest && e.target.closest('.ig,.ca'))) return;
   confetti(e.clientX, e.clientY, VW < 600 ? 55 : 75);
 }, {passive: true});
 addEventListener('touchstart', e => {
-  if (fxOff() || !e.touches.length || (e.target.closest && e.target.closest('.ig'))) return;
+  if (fxOff() || !e.touches.length || (e.target.closest && e.target.closest('.ig,.ca'))) return;
   const f = e.touches[0];
   tp = {sx: f.clientX, sy: f.clientY, x: f.clientX, y: f.clientY, t: Date.now(), moved: 0};
 }, {passive: true});
