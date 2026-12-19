@@ -186,15 +186,15 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 
 /* instagram footer card */
 footer .wrap{row-gap:26px}
-.ig{display:flex;align-items:center;gap:14px;flex:1 1 340px;max-width:480px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--verm);padding:12px 14px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.ig{display:flex;align-items:center;gap:14px;flex:1 1 340px;max-width:480px;background:none;color:var(--paper);border:0;box-shadow:none;padding:6px 0;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
 .igt{min-width:0}
-.igt small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.igt small{display:block;color:var(--mari);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .igt b{display:block;font-family:"Archivo Black","Inter",sans-serif;font-weight:400;font-size:clamp(15px,4.4vw,23px);line-height:1.1;white-space:nowrap}
-.igb{flex:none;margin-left:auto;background:var(--mari);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;transition:transform .1s ease,box-shadow .1s ease}
-@media(hover:hover){.ig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--verm)}.ig:hover .igb{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}}
-.ig:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--verm)}
+.igb{flex:none;margin-left:auto;color:var(--ink);background:var(--mari);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;transition:transform .1s ease,box-shadow .1s ease}
+@media(hover:hover){.ig:hover .igb{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}}
+.ig:active .igb{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .ig:focus-visible{outline:3px solid var(--mari);outline-offset:4px}
-@media(max-width:420px){.igb{padding:8px 9px;font-size:11px;letter-spacing:.06em}.ig{gap:10px;padding:10px 11px}}
+@media(max-width:420px){.igb{padding:8px 9px;font-size:11px;letter-spacing:.06em}.ig{gap:10px;padding:6px 0}}
 /* 3D instagram icon */
 .igw{--sz:84px;position:relative;flex:none;width:var(--sz);height:var(--sz);margin:4px 4px 8px 0}
 .igs{position:absolute;left:12%;right:12%;bottom:-9px;height:11px;background:rgba(23,23,23,.28);border-radius:50%;filter:blur(3px);animation:igSh 3.4s ease-in-out infinite}
