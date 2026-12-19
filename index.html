@@ -155,35 +155,18 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .podium.still .pb,.podium.still .pn{transition:none}
 #fx{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999}
 
-/* headline slideshow */
+/* headline reveal */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
 .hero .wrap>div:first-child{min-width:0}
-.show{--fs:clamp(46px,11vw,96px);position:relative;container-type:inline-size;width:100%;height:calc(var(--fs) * 1.95 + 40px);touch-action:pan-y}
-.sl{position:absolute;inset:0;visibility:hidden}
-.sl.on{visibility:visible}
-.tg{margin:0 0 10px;height:16px;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mari);display:flex;align-items:center;gap:9px}
-.tg::before{content:"";width:11px;height:11px;background:var(--verm);border:2px solid var(--paper)}
+.show{--fs:clamp(46px,11vw,96px);position:relative;container-type:inline-size;width:100%;height:calc(var(--fs) * 1.95 + 14px);cursor:pointer}
+.sl{position:absolute;inset:0}
 .ln{overflow:hidden;padding:4px 14px 12px 0;margin:-4px -14px -12px 0}
 .ln span{display:block;font-family:"Archivo Black","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;white-space:nowrap;
   font-size:min(var(--fs),calc(100cqw / (var(--n) * .86)));color:var(--paper);text-shadow:.06em .06em 0 var(--verm);
   transform:translateY(125%);transition:transform .8s cubic-bezier(.2,.9,.25,1)}
-.ln span.m{color:var(--mari)}
 .sl.on .ln span{transform:none;transition-delay:var(--d)}
 .sl.rs .ln span{transition:none}
-.ln.t3 span{display:flex;align-items:baseline;gap:.4em;font-size:min(calc(var(--fs) * .52),calc(100cqw / (var(--n) * .9)));line-height:1.02}
-.t3 b{font-weight:400;min-width:.8em;color:var(--mari)}
-.t3 em{font-style:normal;flex:1;min-width:0}
-.t3 u{text-decoration:none;color:var(--mari)}
-.t3 span.m em{color:var(--mari)}
 .swipe{position:absolute;inset:-6px -12px -2px -12px;background:var(--mari);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:scaleX(0);z-index:5;pointer-events:none}
-.ctl2{display:flex;align-items:center;gap:12px;margin-top:14px}
-.ar{width:38px;height:38px;display:grid;place-items:center;padding:0;background:var(--paper);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
-.ar:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-.dots{display:flex;gap:8px;align-items:center}
-.dt{position:relative;width:14px;height:14px;padding:0;background:transparent;border:2.5px solid var(--paper);cursor:pointer;overflow:hidden;transition:width .35s cubic-bezier(.2,.9,.25,1)}
-.dt i{position:absolute;inset:0;background:var(--mari);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .1s linear}
-.dt.on{width:46px;background:rgba(255,244,227,.22)}
-@media(max-width:600px){.hero .wrap{gap:10px}}
 </style>
 </head>
 <body>
@@ -283,7 +266,7 @@ function render() {
   <header class="hero"><div class="wrap">
     <div>
       <p class="banner">PANACEA 2027 · URJASVA</p>
-      <h1 class="sr">Batch of the year</h1>${show(s, tops, max)}
+      <h1 class="sr">Batch of the year</h1>${title()}
       <p class="hand">Live standings</p>
     </div>
     <div class="lead">${lead}</div>
@@ -305,95 +288,33 @@ function render() {
   podium();
 }
 
-/* ---------- headline slideshow ---------- */
-const SLIDE_MS = 5600;
-let slideI = 0, slideLeft = SLIDE_MS, slideBusy = false, slideHold = false, slidePaint = false;
-function slidesFor(s, tops, max) {
-  const L = [{tag: 'Points table', lines: [['Batch of', 'p'], ['the year.', 'p']]}];
-  if (s.length) {
-    if (tops.length > 1) L.push({tag: 'At the top', lines: [[tops.length + ' batches', 'p'], ['tied on ' + max + ' pts', 'm']]});
-    else L.push({tag: 'Now leading', lines: [[s[0].name, 'p'], [s[0].pts + ' pts', 'm']]});
-  }
-  if (s.length > 1) L.push({tag: 'Top ' + Math.min(3, s.length), top: s.slice(0, 3)});
-  L.push({tag: 'Pharmagazine', lines: [['50 point', 'p'], ['head start.', 'm']]});
-  return L;
+/* ---------- headline reveal ---------- */
+let titleShown = false, titleBusy = false;
+function title() {
+  const pre = titleShown; titleShown = true;
+  if (!pre) setTimeout(playTitle, 160);
+  return '<div class="show" aria-hidden="true"><i class="swipe"></i><div class="sl' + (pre ? ' on' : '') + '">' +
+    '<div class="ln" style="--d:0s"><span style="--n:8">Batch of</span></div>' +
+    '<div class="ln" style="--d:.12s"><span style="--n:9">the year.</span></div></div></div>';
 }
-const chev = d => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="' + d + '" fill="none" stroke="#171717" stroke-width="3.5" stroke-linecap="square"/></svg>';
-function show(s, tops, max) {
-  const L = slidesFor(s, tops, max), pre = slidePaint;
-  slidePaint = true; slideI = Math.min(slideI, L.length - 1);
-  const slides = L.map((sl, k) => {
-    const body = sl.top
-      ? sl.top.map((b, j) => '<div class="ln t3" style="--d:' + (j * .09).toFixed(2) + 's"><span class="' + (b.rank === 1 ? 'm' : 'p') + '" style="--n:' + (String(b.rank).length + b.name.length + String(b.pts).length + 3) + '"><b>' + b.rank + '</b><em>' + esc(b.name) + '</em><u>' + b.pts + '</u></span></div>').join('')
-      : sl.lines.map((l, j) => '<div class="ln" style="--d:' + (j * .12).toFixed(2) + 's"><span class="' + l[1] + '" style="--n:' + Math.max(6, l[0].length) + '">' + esc(l[0]) + '</span></div>').join('');
-    return '<div class="sl' + (pre && k === slideI ? ' on' : '') + '" data-i="' + k + '" role="group" aria-label="' + (k + 1) + ' of ' + L.length + '"><p class="tg">' + esc(sl.tag) + '</p>' + body + '</div>';
-  }).join('');
-  const frac = 1 - slideLeft / SLIDE_MS;
-  const dots = L.map((_, k) => '<button class="dt' + (k === slideI ? ' on' : '') + '" type="button" data-sl="' + k + '" aria-label="Show slide ' + (k + 1) + '"><i style="--p:' + (k === slideI ? frac.toFixed(3) : 0) + '"></i></button>').join('');
-  if (!pre) setTimeout(() => { const e = document.querySelectorAll('.sl')[slideI]; if (e) e.classList.add('on'); }, 160);
-  return '<div class="show" role="region" aria-roledescription="carousel" aria-label="Highlights"><i class="swipe"></i>' + slides + '</div>' +
-    '<div class="ctl2"><button class="ar" type="button" data-sl="prev" aria-label="Previous slide">' + chev('M15 4 L7 12 L15 20') + '</button><div class="dots">' + dots + '</div><button class="ar" type="button" data-sl="next" aria-label="Next slide">' + chev('M9 4 L17 12 L9 20') + '</button></div>';
-}
-function paintDots() {
-  document.querySelectorAll('.dt').forEach((d, k) => { d.classList.toggle('on', k === slideI); d.firstElementChild.style.setProperty('--p', 0); });
-  document.querySelectorAll('.sl').forEach((e, k) => e.setAttribute('aria-hidden', k === slideI ? 'false' : 'true'));
-}
-function goSlide(i, dir) {
-  const root = document.querySelector('.show');
-  if (!root || slideBusy) return;
-  const n = root.querySelectorAll('.sl').length; i = (i + n) % n;
-  if (i === slideI) return;
-  slideLeft = SLIDE_MS;
-  const swap = () => {
-    const sl = document.querySelectorAll('.sl');
-    if (!sl.length) return;
-    if (sl[slideI]) { sl[slideI].classList.add('rs'); sl[slideI].classList.remove('on'); }
-    void root.offsetWidth;
-    sl.forEach(e => e.classList.remove('rs'));
-    slideI = Math.min(i, sl.length - 1); sl[slideI].classList.add('on'); paintDots();
+function playTitle() {
+  const root = document.querySelector('.show'), sl = root && root.querySelector('.sl');
+  if (!sl || titleBusy) return;
+  if (calm()) { sl.classList.add('on'); return; }
+  titleBusy = true;
+  const rise = () => {
+    sl.classList.add('rs'); sl.classList.remove('on'); void root.offsetWidth; sl.classList.remove('rs'); sl.classList.add('on');
   };
-  if (calm()) { swap(); return; }
-  slideBusy = true;
-  const L = dir >= 0 ? '0 50%' : '100% 50%', R = dir >= 0 ? '100% 50%' : '0 50%';
   root.querySelector('.swipe').animate([
-    {transform: 'scaleX(0)', transformOrigin: L},
-    {transform: 'scaleX(1)', transformOrigin: L, offset: .45},
-    {transform: 'scaleX(1)', transformOrigin: R, offset: .5},
-    {transform: 'scaleX(0)', transformOrigin: R}
+    {transform: 'scaleX(0)', transformOrigin: '0 50%'},
+    {transform: 'scaleX(1)', transformOrigin: '0 50%', offset: .45},
+    {transform: 'scaleX(1)', transformOrigin: '100% 50%', offset: .5},
+    {transform: 'scaleX(0)', transformOrigin: '100% 50%'}
   ], {duration: 860, easing: 'cubic-bezier(.65,0,.35,1)'});
-  setTimeout(swap, 400);
-  setTimeout(() => { slideBusy = false; }, 900);
+  setTimeout(rise, 400);
+  setTimeout(() => { titleBusy = false; }, 900);
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-sl]');
-  if (!b) return;
-  const v = b.dataset.sl;
-  if (v === 'next') goSlide(slideI + 1, 1); else if (v === 'prev') goSlide(slideI - 1, -1);
-  else { const k = +v; goSlide(k, k > slideI ? 1 : -1); }
-});
-const inShow = x => x && x.closest && x.closest('.show,.ctl2');
-document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && inShow(e.target)) slideHold = true; }, {passive: true});
-document.addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && inShow(e.target) && !inShow(e.relatedTarget)) slideHold = false; }, {passive: true});
-document.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.ctl2')) slideHold = true; });
-document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.ctl2')) slideHold = false; });
-let sw = null;
-document.addEventListener('touchstart', e => {
-  if (e.target.closest && e.target.closest('.show') && e.touches.length === 1) { sw = {x: e.touches[0].clientX, y: e.touches[0].clientY}; slideHold = true; }
-}, {passive: true});
-document.addEventListener('touchend', e => {
-  if (!sw) return;
-  const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
-  sw = null; slideHold = false;
-  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) goSlide(slideI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-}, {passive: true});
-document.addEventListener('touchcancel', () => { sw = null; slideHold = false; }, {passive: true});
-setInterval(() => {
-  const dot = document.querySelector('.dt.on i');
-  if (!dot || calm() || slideHold || slideBusy || document.hidden) return;
-  slideLeft -= 100;
-  dot.style.setProperty('--p', Math.max(0, Math.min(1, 1 - slideLeft / SLIDE_MS)).toFixed(3));
-  if (slideLeft <= 0) goSlide(slideI + 1, 1);
-}, 100);
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.show')) playTitle(); });
 
 /* ---------- motion: stamp-in cards, count-up numbers, growing bars ---------- */
 const seen = new Set(), shown = {};
