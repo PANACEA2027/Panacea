@@ -253,9 +253,10 @@ footer .ct{margin:6px 14px 8px 8px}
 .cl{position:absolute;inset:0;background:var(--ink);transform:translateZ(calc(var(--k, 1) * -2.3px))}
 .cl:nth-child(odd){background:#2b2b2b}
 .cf2{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px;background:var(--paper);border:2.5px solid var(--ink);transform-style:preserve-3d;box-shadow:inset 0 -10px 16px rgba(23,23,23,.08)}
+.cf2>*{position:relative;z-index:1}
 .cf2::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 40%);pointer-events:none}
-.cf2 .av{transform:translateZ(30px)}
-.cf2 .ctn{transform:translateZ(12px)}
+
+
 .cf2 .cta{transform:translateZ(20px);gap:12px;align-items:center}
 @keyframes ctSway{from{transform:rotateY(-16deg) rotateX(5deg)}to{transform:rotateY(13deg) rotateX(-4deg)}}
 .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--mari);border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:"Archivo Black","Inter",sans-serif;font-size:20px;text-transform:uppercase}
@@ -290,7 +291,7 @@ footer .cts{gap:10px}
 footer .ct{margin:4px 10px 6px 6px}
 .cl{transform:translateZ(calc(var(--k, 1) * -1.4px))}
 .cf2{padding:7px 9px;gap:6px 8px;flex-wrap:nowrap}
-.cf2 .av{width:30px;height:30px;font-size:13px;border-width:2px;box-shadow:1px 1px 0 var(--ink);transform:translateZ(18px)}
+.cf2 .av{width:30px;height:30px;font-size:13px;border-width:2px;box-shadow:1px 1px 0 var(--ink)}
 .ctn{flex:1 1 auto}
 .ctn b{font-size:12.5px}
 .ctn span{font-size:11px;margin-top:2px;letter-spacing:.02em}
