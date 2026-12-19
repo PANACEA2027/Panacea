@@ -660,13 +660,32 @@ addEventListener('touchcancel', () => { tp = null; }, {passive: true});
 let pend = [], tick = false;
 function check() {
   tick = false;
-  const vh = innerHeight, now = pend.filter(el => el.getBoundingClientRect().top < vh * .94);
+  const vh = innerHeight, live = !calm() && !document.body.classList.contains('isadm');
+  if (live) {
+    document.querySelectorAll('.stamp.in').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -60 || r.top > vh + 60) {
+        el.classList.remove('in', 'again'); shown[el.dataset.k] = {n: 0, w: 0}; hold(el); pend.push(el);
+      }
+    });
+    const pod = document.querySelector('.podium');
+    if (pod) {
+      const r = pod.getBoundingClientRect();
+      if (pod.classList.contains('go') && (r.bottom < -60 || r.top > vh + 60)) {
+        pod.classList.remove('go', 'still');
+        pod.querySelectorAll('.pnum').forEach(n => { n.textContent = 0; });
+      } else if (!pod.classList.contains('go') && r.top < vh * .85 && r.bottom > 0) {
+        pod.querySelectorAll('.pc').forEach(c => tween(c.querySelector('.pnum'), 0, +c.dataset.n, 900, parseFloat(c.style.getPropertyValue('--d')) * 1000 + 550));
+        pod.classList.add('go');
+      }
+    }
+  }
+  const now = pend.filter(el => { const r = el.getBoundingClientRect(); return r.top < vh * .94 && r.bottom > 0; });
   if (!now.length) return;
   pend = pend.filter(el => !now.includes(el));
   let i = 0;
   now.forEach(el => {
     seen.add(el.dataset.k);
-    if (el.getBoundingClientRect().bottom < 0) { el.classList.add('in', 'again'); settle(el); return; }
     el.style.setProperty('--d', i * 110 + 'ms'); el.classList.add('in'); fill(el, false, i * 110 + 250); i++;
   });
 }
