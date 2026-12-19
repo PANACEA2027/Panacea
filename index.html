@@ -183,6 +183,19 @@ body:not(.isadm) .row:active,body:not(.isadm) .card:active{transform:translate(-
 .sl.on .ln span{transform:none;transition-delay:var(--d)}
 .sl.rs .ln span{transition:none}
 .swipe{position:absolute;inset:-6px -12px -2px -12px;background:var(--mari);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:scaleX(0);z-index:5;pointer-events:none}
+
+/* instagram footer card */
+footer .wrap{row-gap:22px}
+.ig{display:flex;align-items:center;gap:14px;flex:1 1 340px;max-width:480px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--verm);padding:12px 14px;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.igi{flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--mari);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.igt{min-width:0}
+.igt small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.igt b{display:block;font-family:"Archivo Black","Inter",sans-serif;font-weight:400;font-size:clamp(15px,4.4vw,23px);line-height:1.1;white-space:nowrap}
+.igb{flex:none;margin-left:auto;background:var(--mari);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;transition:transform .1s ease,box-shadow .1s ease}
+@media(hover:hover){.ig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--verm)}.ig:hover .igb{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}}
+.ig:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--verm)}
+.ig:focus-visible{outline:3px solid var(--mari);outline-offset:4px}
+@media(max-width:420px){.igb{padding:8px 9px;font-size:11px;letter-spacing:.06em}.ig{gap:10px;padding:10px 11px}.igi{width:40px;height:40px}.igi svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -298,6 +311,11 @@ function render() {
     </div></div>
   </div></section>
   <footer><div class="wrap">
+    <a class="ig" href="https://www.instagram.com/panacea.2027/" target="_blank" rel="noopener noreferrer" aria-label="Follow PANACEA 2027 on Instagram, opens in a new tab">
+      <span class="igi"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="#171717" stroke-width="2.4"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#171717" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.4" fill="#171717"/></svg></span>
+      <span class="igt"><small>Follow the fest</small><b>@panacea.2027</b></span>
+      <span class="igb">Follow</span>
+    </a>
     <p class="live"><i></i>PANACEA 2027 · Live scores · updated ${esc(data.updated)}</p>
   </div></footer>${pub}`;
   motion();
@@ -652,11 +670,11 @@ addEventListener('pointermove', e => {
 }, {passive: true});
 document.documentElement.addEventListener('mouseleave', () => { mp = null; });
 addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0 || (e.target.closest && e.target.closest('.ctl2'))) return;
+  if (e.pointerType !== 'mouse' || fxOff() || e.button !== 0 || (e.target.closest && e.target.closest('.ig'))) return;
   confetti(e.clientX, e.clientY, VW < 600 ? 55 : 75);
 }, {passive: true});
 addEventListener('touchstart', e => {
-  if (fxOff() || !e.touches.length || (e.target.closest && e.target.closest('.ctl2'))) return;
+  if (fxOff() || !e.touches.length || (e.target.closest && e.target.closest('.ig'))) return;
   const f = e.touches[0];
   tp = {sx: f.clientX, sy: f.clientY, x: f.clientX, y: f.clientY, t: Date.now(), moved: 0};
 }, {passive: true});
